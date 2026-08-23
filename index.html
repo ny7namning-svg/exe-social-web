@@ -37,8 +37,8 @@
     <div class="w-full max-w-md bg-black/80 border border-rose-800 border-neon rounded-xl p-8 backdrop-blur-md space-y-4">
       <h2 class="font-pixel text-xl text-rose-600 neon-red text-center">SYSTEM ACCESS</h2>
       <input type="text" id="signin-user" placeholder="Username" class="w-full bg-zinc-950 border border-rose-900 rounded px-4 py-2 text-rose-200 focus:outline-none">
+      <input type="password" id="signin-pass" placeholder="Password" class="w-full bg-zinc-950 border border-rose-900 rounded px-4 py-2 text-rose-200 focus:outline-none">
       <button onclick="handleSignIn()" class="w-full bg-rose-600 text-black font-bold py-3 rounded border-neon">ENTER SYSTEM</button>
-      <p id="signin-error" class="text-red-500 text-xs text-center hidden"></p>
       <button onclick="switchView('view-landing')" class="w-full text-zinc-500 text-sm">Back</button>
     </div>
   </section>
@@ -49,6 +49,7 @@
       <h2 class="font-pixel text-lg text-rose-600 neon-red text-center">NEW IDENTITY</h2>
       <input type="text" id="signup-display" placeholder="Display Name" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none">
       <input type="text" id="signup-user" placeholder="Username" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none">
+      <input type="password" id="signup-pass" placeholder="Password" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none">
       
       <div class="flex items-center gap-4">
         <div id="avatar-container" class="w-16 h-16 rounded-full border-4 overflow-hidden bg-zinc-900 shrink-0" style="border-color: #e11d48;">
@@ -69,7 +70,6 @@
       </div>
 
       <button onclick="handleSignUp()" class="w-full bg-rose-600 text-black font-bold py-2.5 rounded border-neon font-pixel text-xs">CREATE ACCOUNT</button>
-      <p id="signup-error" class="text-red-500 text-xs text-center hidden"></p>
       <button onclick="switchView('view-landing')" class="w-full text-zinc-500 text-xs">Cancel</button>
     </div>
   </section>
@@ -113,7 +113,6 @@
           <span class="text-rose-300">Private Profile</span>
           <input type="checkbox" id="private-toggle" onchange="togglePrivateProfile(this.checked)" class="accent-rose-600 w-4 h-4 cursor-pointer">
         </div>
-        <button onclick="handleLogout()" class="w-full mt-2 bg-zinc-900 hover:bg-rose-950 text-rose-400 border border-rose-900 text-xs py-2 rounded">LOGOUT</button>
       </div>
       <div class="font-pixel text-xs text-rose-600">MY POSTS</div>
       <div id="profile-posts-feed" class="space-y-4"></div>
@@ -169,36 +168,28 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, setDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, setDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_AUTH_DOMAIN",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_STORAGE_BUCKET",
-      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyCxKZEVdaj079LITp3LsoYZ...",
+      authDomain: "exe-social.firebaseapp.com",
+      projectId: "exe-social",
+      storageBucket: "exe-social.firebasestorage.app",
+      messagingSenderId: "749293579369",
+      appId: "1:749293579369:web:e92fec618e...",
+      measurementId: "G-0KVC0VY4M5"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    let currentUser = JSON.parse(localStorage.getItem('exe_current_user')) || null;
+    let currentUser = null;
     let allUsers = [];
     let allPostsCache = [];
     let uploadedAvatarBase64 = "";
     let uploadedMediaBase64 = "";
     let mediaType = ""; 
     let currentPostType = "post";
-
-    window.addEventListener('DOMContentLoaded', () => {
-      if (currentUser) {
-        switchView('view-main');
-        initApp();
-      } else {
-        switchView('view-landing');
-      }
-    });
 
     window.switchView = function(v) {
       document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
@@ -214,6 +205,7 @@
       if (t === 'notif') loadNotifications();
     };
 
+    // ดึงรายชื่อผู้ใช้ทั้งหมดในระบบมาใช้ตอน @Mention
     function listenToUsers() {
       onSnapshot(collection(db, "users"), (snapshot) => {
         allUsers = [];
@@ -221,6 +213,7 @@
       });
     }
 
+    // จัดการพิมพ์ @Mention
     window.handleMentionInput = function(textarea) {
       const val = textarea.value;
       const cursor = textarea.selectionStart;
@@ -262,6 +255,7 @@
       textarea.focus();
     };
 
+    // ค้นหาข้อความ / ยูสเซอร์ / แท็ก Realtime
     window.filterPosts = function(keyword) {
       const kw = keyword.toLowerCase().trim();
       const filtered = allPostsCache.filter(p => 
@@ -272,6 +266,7 @@
       renderFeed(filtered);
     };
 
+    // ระบบแจ้งเตือน (Notifications)
     function loadNotifications() {
       if(!currentUser) return;
       const notifContainer = document.getElementById('notif-list');
@@ -355,73 +350,24 @@
       const username = document.getElementById('signup-user').value.trim();
       const borderColor = document.getElementById('signup-hex').value;
       const avatar = uploadedAvatarBase64 || 'https://via.placeholder.com/150/000000/e11d48?text=USER';
-      const errorEl = document.getElementById('signup-error');
 
-      if(!display || !username) {
-        errorEl.textContent = "กรอกข้อมูลให้ครบถ้วน!";
-        errorEl.classList.remove('hidden');
-        return;
-      }
+      if(!display || !username) return alert('กรอกข้อมูลให้ครบถ้วน!');
 
-      try {
-        const userDocRef = doc(db, "users", username);
-        const userSnap = await getDoc(userDocRef);
-        if (userSnap.exists()) {
-          errorEl.textContent = "Username นี้ถูกใช้งานแล้ว!";
-          errorEl.classList.remove('hidden');
-          return;
-        }
+      currentUser = { display, username, avatar, borderColor, isPrivate: false };
 
-        currentUser = { display, username, avatar, borderColor, isPrivate: false };
-        await setDoc(userDocRef, currentUser);
-        localStorage.setItem('exe_current_user', JSON.stringify(currentUser));
+      // บันทึกยูสเซอร์ลง Database เพื่อให้ระบบ Mention ดึงไปใช้ได้
+      await setDoc(doc(db, "users", username), currentUser);
 
-        switchView('view-loading');
-        setTimeout(() => { switchView('view-main'); initApp(); }, 1500);
-      } catch (err) {
-        console.error(err);
-        errorEl.textContent = "เกิดข้อผิดพลาดในการสมัครสมาชิก";
-        errorEl.classList.remove('hidden');
-      }
+      switchView('view-loading');
+      setTimeout(() => { switchView('view-main'); initApp(); }, 1500);
     };
 
-    window.handleSignIn = async function() {
+    window.handleSignIn = function() {
       const username = document.getElementById('signin-user').value.trim();
-      const errorEl = document.getElementById('signin-error');
-
-      if(!username) {
-        errorEl.textContent = "กรุณากรอก Username!";
-        errorEl.classList.remove('hidden');
-        return;
-      }
-
-      try {
-        const userDocRef = doc(db, "users", username);
-        const userSnap = await getDoc(userDocRef);
-
-        if(!userSnap.exists()) {
-          errorEl.textContent = "ไม่พบ Username นี้ในระบบ! กรุณาสมัครสมาชิกก่อน";
-          errorEl.classList.remove('hidden');
-          return;
-        }
-
-        currentUser = userSnap.data();
-        localStorage.setItem('exe_current_user', JSON.stringify(currentUser));
-
-        switchView('view-main');
-        initApp();
-      } catch (err) {
-        console.error(err);
-        errorEl.textContent = "เกิดข้อผิดพลาดในการเข้าสู่ระบบ";
-        errorEl.classList.remove('hidden');
-      }
-    };
-
-    window.handleLogout = function() {
-      localStorage.removeItem('exe_current_user');
-      currentUser = null;
-      switchView('view-landing');
-      document.getElementById('signin-user').value = '';
+      if(!username) return alert('กรอก Username!');
+      currentUser = { display: username, username: username, avatar: 'https://via.placeholder.com/150/000000/e11d48?text=USER', borderColor: '#e11d48', isPrivate: false };
+      switchView('view-main');
+      initApp();
     };
 
     function initApp() {
@@ -433,10 +379,9 @@
     function loadProfileData() {
       if(!currentUser) return;
       document.getElementById('prof-avatar').src = currentUser.avatar;
-      document.getElementById('prof-avatar').style.borderColor = currentUser.borderColor || '#e11d48';
+      document.getElementById('prof-avatar').style.borderColor = currentUser.borderColor;
       document.getElementById('prof-display').innerText = currentUser.display;
       document.getElementById('prof-user').innerText = "@" + currentUser.username;
-      document.getElementById('private-toggle').checked = currentUser.isPrivate || false;
       
       const myPosts = allPostsCache.filter(p => p.username === currentUser.username);
       const myFeedContainer = document.getElementById('profile-posts-feed');
@@ -465,6 +410,7 @@
         snapshot.forEach(doc => allPostsCache.push(doc.data()));
         renderFeed(allPostsCache);
 
+        // เช็คการแจ้งเตือน
         if(currentUser) {
           const mentions = allPostsCache.filter(p => p.text.includes(`@${currentUser.username}`));
           if(mentions.length > 0) {
@@ -496,12 +442,13 @@
           : `<img src="${data.media}" class="w-full rounded-lg border border-rose-900 mt-2 max-h-60 object-cover">`;
       }
 
+      // Format Text เพื่อแสดงผล @mention เป็นสีชมพูเรืองแสง
       let formattedText = escapeHtml(data.text).replace(/@(\w+)/g, '<span class="text-rose-400 font-bold hover:underline cursor-pointer">@$1</span>');
 
       card.innerHTML = `
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <img src="${data.avatar}" class="w-9 h-9 rounded-full border-2 object-cover" style="border-core: ${data.borderColor || '#e11d48'}">
+            <img src="${data.avatar}" class="w-9 h-9 rounded-full border-2 object-cover" style="border-color: ${data.borderColor || '#e11d48'}">
             <div>
               <div class="text-sm font-bold text-rose-400">${escapeHtml(data.display)}</div>
               <div class="text-[10px] text-zinc-600">@${escapeHtml(data.username)}</div>
@@ -548,6 +495,7 @@
       return str ? str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : '';
     }
 
+    // Background Matrix Effect
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
