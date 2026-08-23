@@ -14,15 +14,13 @@
     .border-neon { box-shadow: 0 0 10px rgba(225, 29, 72, 0.3); }
     .floating { animation: float 4s ease-in-out infinite; }
     @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
-    .zoom-in { animation: zoomIn 0.5s ease-forward; }
-    @keyframes zoomIn { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
   </style>
 </head>
 <body class="min-h-screen overflow-x-hidden relative">
 
   <canvas id="bg-canvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-40"></canvas>
 
-  <!-- 1. LANDING PAGE -->
+  <!-- LANDING SECTION -->
   <section id="view-landing" class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
     <div class="floating mb-12">
       <h1 class="font-pixel text-3xl md:text-5xl text-rose-600 neon-red mb-4 tracking-wider">EXE SOCIAL WEB</h1>
@@ -30,123 +28,147 @@
     </div>
     <div class="flex flex-col sm:flex-row gap-6 w-full max-w-xs">
       <button onclick="switchView('view-signin')" class="w-full bg-transparent hover:bg-rose-950/50 text-rose-500 font-bold py-3 border-2 border-rose-600 rounded-lg border-neon transition-all">SIGN IN</button>
-      <button onclick="triggerSignUpZoom()" class="w-full bg-rose-600 hover:bg-rose-700 text-black font-bold py-3 rounded-lg border-neon transition-all font-pixel text-xs">SIGN UP</button>
+      <button onclick="switchView('view-signup')" class="w-full bg-rose-600 hover:bg-rose-700 text-black font-bold py-3 rounded-lg border-neon transition-all font-pixel text-xs">SIGN UP</button>
     </div>
   </section>
 
-  <!-- 2. SIGN IN PAGE -->
+  <!-- SIGN IN SECTION -->
   <section id="view-signin" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
-    <div class="w-full max-w-md bg-black/80 border border-rose-800 border-neon rounded-xl p-8 backdrop-blur-md">
-      <h2 class="font-pixel text-xl text-rose-600 neon-red mb-6 text-center">SYSTEM ACCESS</h2>
-      <div class="space-y-4">
-        <input type="text" id="signin-user" placeholder="Username / Email" class="w-full bg-zinc-950 border border-rose-900 rounded px-4 py-2 text-rose-200 focus:outline-none focus:border-rose-500">
-        <input type="password" id="signin-pass" placeholder="Password" class="w-full bg-zinc-950 border border-rose-900 rounded px-4 py-2 text-rose-200 focus:outline-none focus:border-rose-500">
-        <button onclick="handleSignIn()" class="w-full bg-rose-600 text-black font-bold py-3 rounded border-neon hover:bg-rose-500">ENTER SYSTEM</button>
-        <button onclick="switchView('view-landing')" class="w-full text-zinc-500 text-sm hover:text-rose-400">Back</button>
-      </div>
+    <div class="w-full max-w-md bg-black/80 border border-rose-800 border-neon rounded-xl p-8 backdrop-blur-md space-y-4">
+      <h2 class="font-pixel text-xl text-rose-600 neon-red text-center">SYSTEM ACCESS</h2>
+      <input type="text" id="signin-user" placeholder="Username" class="w-full bg-zinc-950 border border-rose-900 rounded px-4 py-2 text-rose-200 focus:outline-none">
+      <input type="password" id="signin-pass" placeholder="Password" class="w-full bg-zinc-950 border border-rose-900 rounded px-4 py-2 text-rose-200 focus:outline-none">
+      <button onclick="handleSignIn()" class="w-full bg-rose-600 text-black font-bold py-3 rounded border-neon">ENTER SYSTEM</button>
+      <button onclick="switchView('view-landing')" class="w-full text-zinc-500 text-sm">Back</button>
     </div>
   </section>
 
-  <!-- 3. SIGN UP PAGE -->
+  <!-- SIGN UP SECTION -->
   <section id="view-signup" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
     <div class="w-full max-w-md bg-black/90 border border-rose-800 border-neon rounded-xl p-6 backdrop-blur-md space-y-4">
       <h2 class="font-pixel text-lg text-rose-600 neon-red text-center">NEW IDENTITY</h2>
-      <div>
-        <label class="text-xs text-rose-400">Display Name</label>
-        <input type="text" id="signup-display" placeholder="Cyber Phantom" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none focus:border-rose-500">
-      </div>
-      <div>
-        <label class="text-xs text-rose-400">Username</label>
-        <input type="text" id="signup-user" placeholder="phantom_01" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none focus:border-rose-500">
-      </div>
-      <div>
-        <label class="text-xs text-rose-400">Password</label>
-        <input type="password" id="signup-pass" placeholder="••••••••" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none focus:border-rose-500">
-      </div>
+      <input type="text" id="signup-display" placeholder="Display Name" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none">
+      <input type="text" id="signup-user" placeholder="Username" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none">
+      <input type="password" id="signup-pass" placeholder="Password" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none">
       
-      <!-- Avatar File Upload & Preview -->
       <div class="flex items-center gap-4">
-        <div id="avatar-container" class="w-20 h-20 rounded-full border-4 overflow-hidden bg-zinc-900 flex items-center justify-center shrink-0 transition-all" style="border-color: #e11d48;">
+        <div id="avatar-container" class="w-16 h-16 rounded-full border-4 overflow-hidden bg-zinc-900 shrink-0" style="border-color: #e11d48;">
           <img id="avatar-preview" src="https://via.placeholder.com/150/000000/e11d48?text=AVATAR" class="w-full h-full object-cover">
         </div>
-        <div class="flex-1 space-y-2">
-          <label class="text-xs text-rose-400 block">Import Profile Image</label>
+        <div class="flex-1">
           <input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)" class="hidden">
-          <button onclick="document.getElementById('file-input').click()" class="bg-zinc-900 hover:bg-zinc-800 text-rose-400 border border-rose-900 text-xs px-3 py-1.5 rounded flex items-center gap-1.5">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Choose File
-          </button>
+          <button onclick="document.getElementById('file-input').click()" class="bg-zinc-900 text-rose-400 border border-rose-900 text-xs px-3 py-1.5 rounded">Import Profile Image</button>
         </div>
       </div>
 
-      <!-- Hex Color Input for Border -->
       <div>
-        <label class="text-xs text-rose-400 block">Avatar Border Hex Color</label>
+        <label class="text-xs text-rose-400 block mb-1">Border Hex Color</label>
         <div class="flex gap-2 items-center">
-          <input type="text" id="signup-hex" value="#e11d48" placeholder="#e11d48" oninput="updateBorderColor(this.value)" class="bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-xs focus:outline-none focus:border-rose-500 font-mono w-full">
+          <input type="text" id="signup-hex" value="#e11d48" oninput="updateBorderColor(this.value)" class="bg-zinc-950 border border-rose-900 rounded px-3 py-1 text-rose-200 text-xs w-full font-mono focus:outline-none">
           <input type="color" id="hex-picker" value="#e11d48" oninput="syncHexInput(this.value)" class="bg-transparent border-none w-8 h-8 cursor-pointer shrink-0">
         </div>
       </div>
 
-      <button onclick="handleSignUp()" class="w-full bg-rose-600 text-black font-bold py-2.5 rounded border-neon hover:bg-rose-500 font-pixel text-xs">CREATE ACCOUNT</button>
-      <button onclick="switchView('view-landing')" class="w-full text-zinc-500 text-xs hover:text-rose-400">Cancel</button>
+      <button onclick="handleSignUp()" class="w-full bg-rose-600 text-black font-bold py-2.5 rounded border-neon font-pixel text-xs">CREATE ACCOUNT</button>
+      <button onclick="switchView('view-landing')" class="w-full text-zinc-500 text-xs">Cancel</button>
     </div>
   </section>
 
-  <!-- 4. LOADING SCREEN -->
+  <!-- LOADING SECTION -->
   <section id="view-loading" class="hidden min-h-screen flex flex-col items-center justify-center p-6 text-center bg-black">
-    <div class="font-mono text-rose-600 text-xs animate-pulse mb-4 tracking-widest" id="binary-stream">11011001 01000101 11010011</div>
+    <div class="font-mono text-rose-600 text-xs animate-pulse mb-4 tracking-widest">11011001 01000101 11010011</div>
     <div class="w-12 h-12 border-4 border-rose-900 border-t-rose-600 rounded-full animate-spin mb-4"></div>
     <div class="font-pixel text-rose-500 text-sm neon-red">LOADING SYSTEM...</div>
   </section>
 
-  <!-- 5. MAIN APP FEED -->
+  <!-- MAIN APPLICATION SECTION -->
   <section id="view-main" class="hidden min-h-screen flex flex-col pb-20">
+    <!-- Header with Search functionality -->
     <header class="bg-black/90 border-b border-rose-900 p-4 sticky top-0 z-40 flex items-center justify-between backdrop-blur-md">
       <h1 class="font-pixel text-sm text-rose-600 neon-red">EXE SOCIAL</h1>
       <div class="flex items-center gap-2 bg-zinc-950 border border-rose-900 rounded-full px-3 py-1 w-1/2">
         <i data-lucide="search" class="w-4 h-4 text-rose-600"></i>
-        <input type="text" id="search-input" placeholder="Search users or #tags..." class="bg-transparent text-xs text-rose-200 w-full focus:outline-none">
+        <input type="text" id="search-input" oninput="filterPosts(this.value)" placeholder="Search post, #tag, @user..." class="bg-transparent text-xs text-rose-200 w-full focus:outline-none">
       </div>
     </header>
 
-    <main class="flex-1 max-w-lg w-full mx-auto p-4 space-y-4" id="feed-container"></main>
+    <!-- Tab 1: Feed -->
+    <main id="tab-feed" class="flex-1 max-w-lg w-full mx-auto p-4 space-y-4"></main>
 
+    <!-- Tab 2: Profile -->
+    <main id="tab-profile" class="hidden flex-1 max-w-lg w-full mx-auto p-4 space-y-6">
+      <div class="bg-zinc-950 border border-rose-900 rounded-xl p-6 border-neon space-y-4 text-center relative">
+        <div onclick="addProfileNote()" class="absolute -top-3 left-6 bg-rose-950 border border-rose-600 rounded-full px-3 py-1 text-[10px] text-rose-300 cursor-pointer shadow-lg hover:bg-rose-900">
+          💬 <span id="profile-note-text">Click to set 24h Note...</span>
+        </div>
+        
+        <div class="flex justify-center mt-2">
+          <img id="prof-avatar" src="" class="w-20 h-20 rounded-full border-4 object-cover">
+        </div>
+        <div>
+          <h2 id="prof-display" class="font-bold text-lg text-rose-400"></h2>
+          <p id="prof-user" class="text-xs text-zinc-500 font-mono"></p>
+        </div>
+        <div class="flex items-center justify-between text-xs px-2 pt-2 border-t border-rose-900/50">
+          <span class="text-rose-300">Private Profile</span>
+          <input type="checkbox" id="private-toggle" onchange="togglePrivateProfile(this.checked)" class="accent-rose-600 w-4 h-4 cursor-pointer">
+        </div>
+      </div>
+      <div class="font-pixel text-xs text-rose-600">MY POSTS</div>
+      <div id="profile-posts-feed" class="space-y-4"></div>
+    </main>
+
+    <!-- Tab 3: Notifications -->
+    <main id="tab-notif" class="hidden flex-1 max-w-lg w-full mx-auto p-4 space-y-4">
+      <div class="text-xs font-pixel text-rose-600 mb-4">NOTIFICATIONS</div>
+      <div id="notif-list" class="space-y-2"></div>
+    </main>
+
+    <!-- Navigation -->
     <nav class="fixed bottom-0 left-0 w-full bg-black/95 border-t border-rose-900 p-3 flex justify-around items-center z-40">
-      <button onclick="showFeed()" class="text-rose-500 flex flex-col items-center"><i data-lucide="home"></i></button>
-      <button onclick="openPostModal()" class="bg-rose-600 text-black rounded-full p-2 border-neon"><i data-lucide="plus"></i></button>
-      <button onclick="openNotifications()" class="relative text-rose-500 flex flex-col items-center">
+      <button onclick="switchTab('feed')" class="text-rose-500 hover:text-rose-400"><i data-lucide="home"></i></button>
+      <button onclick="openPostModal()" class="bg-rose-600 text-black rounded-full p-2 border-neon hover:bg-rose-500"><i data-lucide="plus"></i></button>
+      <button onclick="switchTab('notif')" class="relative text-rose-500 hover:text-rose-400">
         <i data-lucide="bell"></i>
         <span id="notif-badge" class="hidden absolute -top-1 -right-1 bg-rose-600 text-black font-bold text-[9px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
       </button>
-      <button onclick="openProfile()" class="text-rose-500 flex flex-col items-center"><i data-lucide="user"></i></button>
+      <button onclick="switchTab('profile')" class="text-rose-500 hover:text-rose-400"><i data-lucide="user"></i></button>
     </nav>
   </section>
 
-  <!-- POST MODAL -->
+  <!-- POST / STORY MODAL -->
   <div id="modal-post" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-zinc-950 border border-rose-800 rounded-xl p-4 space-y-4">
+    <div class="w-full max-w-md bg-zinc-950 border border-rose-800 rounded-xl p-4 space-y-4 relative">
       <div class="flex justify-between items-center border-b border-rose-900 pb-2">
-        <span class="font-pixel text-xs text-rose-500">NEW POST</span>
+        <div class="flex gap-4">
+          <button id="type-post-btn" onclick="setPostType('post')" class="font-pixel text-xs text-rose-500 underline">POST</button>
+          <button id="type-story-btn" onclick="setPostType('story')" class="font-pixel text-xs text-zinc-500">STORY (24H)</button>
+        </div>
         <button onclick="closePostModal()" class="text-rose-500"><i data-lucide="x"></i></button>
       </div>
-      <textarea id="post-text" placeholder="Type message... Use #hashtags or @mentions" class="w-full bg-black border border-rose-900 rounded p-3 text-sm text-rose-100 h-28 focus:outline-none focus:border-rose-600"></textarea>
+
+      <!-- Mention Dropdown Menu -->
+      <div class="relative">
+        <textarea id="post-text" oninput="handleMentionInput(this)" placeholder="Type message... Use @username to tag people" class="w-full bg-black border border-rose-900 rounded p-3 text-sm text-rose-100 h-24 focus:outline-none resize-none"></textarea>
+        <div id="mention-dropdown" class="hidden absolute left-0 bottom-full mb-1 w-full bg-zinc-900 border border-rose-700 rounded-lg max-h-36 overflow-y-auto z-50 shadow-xl"></div>
+      </div>
       
-      <!-- Post Image Upload -->
+      <!-- Upload Section -->
       <div class="space-y-1">
-        <input type="file" id="post-file-input" accept="image/*" onchange="handlePostFileSelect(event)" class="hidden">
-        <button onclick="document.getElementById('post-file-input').click()" class="bg-zinc-900 text-rose-400 border border-rose-900 text-xs px-3 py-1.5 rounded flex items-center gap-1.5 w-full justify-center">
-          <i data-lucide="image" class="w-4 h-4"></i> Attach Image
+        <input type="file" id="post-file-input" accept="image/*,video/*" onchange="handlePostMediaSelect(event)" class="hidden">
+        <button onclick="document.getElementById('post-file-input').click()" class="bg-zinc-900 hover:bg-zinc-800 text-rose-400 border border-rose-900 text-xs px-3 py-2 rounded flex items-center gap-1.5 w-full justify-center">
+          <i data-lucide="paperclip" class="w-4 h-4"></i> Attach Image or Video (Max 1MB)
         </button>
-        <img id="post-preview" class="hidden w-full max-h-40 object-cover rounded border border-rose-900 mt-2">
+        <div id="media-preview-container" class="hidden mt-2 border border-rose-900 rounded overflow-hidden"></div>
       </div>
 
-      <button onclick="submitPost()" class="w-full bg-rose-600 text-black font-bold py-2 rounded border-neon hover:bg-rose-500">PUBLISH POST</button>
+      <button onclick="submitPost()" class="w-full bg-rose-600 text-black font-bold py-2 rounded border-neon">PUBLISH</button>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, setDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCxKZEVdaj079LITp3LsoYZ...",
@@ -160,30 +182,120 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
     let currentUser = null;
+    let allUsers = [];
+    let allPostsCache = [];
     let uploadedAvatarBase64 = "";
-    let uploadedPostImageBase64 = "";
+    let uploadedMediaBase64 = "";
+    let mediaType = ""; 
+    let currentPostType = "post";
 
-    window.switchView = function(viewId) {
+    window.switchView = function(v) {
       document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
-      document.getElementById(viewId).classList.remove('hidden');
+      document.getElementById(v).classList.remove('hidden');
     };
 
-    window.triggerSignUpZoom = function() {
-      const landing = document.getElementById('view-landing');
-      landing.classList.add('zoom-in');
-      setTimeout(() => {
-        landing.classList.remove('zoom-in');
-        switchView('view-signup');
-      }, 450);
+    window.switchTab = function(t) {
+      document.getElementById('tab-feed').classList.add('hidden');
+      document.getElementById('tab-profile').classList.add('hidden');
+      document.getElementById('tab-notif').classList.add('hidden');
+      document.getElementById('tab-' + t).classList.remove('hidden');
+      if (t === 'profile') loadProfileData();
+      if (t === 'notif') loadNotifications();
     };
 
-    // File Input for Profile Image
+    // ดึงรายชื่อผู้ใช้ทั้งหมดในระบบมาใช้ตอน @Mention
+    function listenToUsers() {
+      onSnapshot(collection(db, "users"), (snapshot) => {
+        allUsers = [];
+        snapshot.forEach(doc => allUsers.push(doc.data()));
+      });
+    }
+
+    // จัดการพิมพ์ @Mention
+    window.handleMentionInput = function(textarea) {
+      const val = textarea.value;
+      const cursor = textarea.selectionStart;
+      const textBeforeCursor = val.substring(0, cursor);
+      const match = textBeforeCursor.match(/@(\w*)$/);
+      const dropdown = document.getElementById('mention-dropdown');
+
+      if (match) {
+        const queryText = match[1].toLowerCase();
+        const filtered = allUsers.filter(u => u.username.toLowerCase().includes(queryText));
+        
+        if (filtered.length > 0) {
+          dropdown.innerHTML = filtered.map(u => `
+            <div onclick="selectMention('${u.username}')" class="p-2 hover:bg-rose-950 flex items-center gap-2 cursor-pointer border-b border-rose-950/50">
+              <img src="${u.avatar}" class="w-6 h-6 rounded-full border border-rose-600 object-cover">
+              <span class="text-xs text-rose-300 font-bold">${escapeHtml(u.display)}</span>
+              <span class="text-[10px] text-zinc-500">@${escapeHtml(u.username)}</span>
+            </div>
+          `).join('');
+          dropdown.classList.remove('hidden');
+        } else {
+          dropdown.classList.add('hidden');
+        }
+      } else {
+        dropdown.classList.add('hidden');
+      }
+    };
+
+    window.selectMention = function(username) {
+      const textarea = document.getElementById('post-text');
+      const val = textarea.value;
+      const cursor = textarea.selectionStart;
+      const textBeforeCursor = val.substring(0, cursor);
+      const textAfterCursor = val.substring(cursor);
+      
+      const newTextBefore = textBeforeCursor.replace(/@\w*$/, `@${username} `);
+      textarea.value = newTextBefore + textAfterCursor;
+      document.getElementById('mention-dropdown').classList.add('hidden');
+      textarea.focus();
+    };
+
+    // ค้นหาข้อความ / ยูสเซอร์ / แท็ก Realtime
+    window.filterPosts = function(keyword) {
+      const kw = keyword.toLowerCase().trim();
+      const filtered = allPostsCache.filter(p => 
+        p.text.toLowerCase().includes(kw) || 
+        p.username.toLowerCase().includes(kw) || 
+        p.display.toLowerCase().includes(kw)
+      );
+      renderFeed(filtered);
+    };
+
+    // ระบบแจ้งเตือน (Notifications)
+    function loadNotifications() {
+      if(!currentUser) return;
+      const notifContainer = document.getElementById('notif-list');
+      const userMentions = allPostsCache.filter(p => p.text.includes(`@${currentUser.username}`));
+
+      document.getElementById('notif-badge').classList.add('hidden');
+
+      if (userMentions.length === 0) {
+        notifContainer.innerHTML = `<div class="text-xs text-zinc-500 text-center py-8">No notifications yet.</div>`;
+        return;
+      }
+
+      notifContainer.innerHTML = userMentions.map(p => `
+        <div class="bg-zinc-950 border border-rose-900/60 rounded-lg p-3 text-xs space-y-1">
+          <div class="flex items-center gap-2">
+            <img src="${p.avatar}" class="w-5 h-5 rounded-full object-cover border border-rose-600">
+            <span class="font-bold text-rose-400">${escapeHtml(p.display)}</span>
+            <span class="text-zinc-500">mentioned you in a post:</span>
+          </div>
+          <p class="text-zinc-300 pl-7 font-mono text-[11px]">"${escapeHtml(p.text)}"</p>
+        </div>
+      `).join('');
+    }
+
     window.handleFileSelect = function(e) {
       const file = e.target.files[0];
       if (file) {
         const reader = new FileReader();
-        reader.onload = function(evt) {
+        reader.onload = (evt) => {
           uploadedAvatarBase64 = evt.target.result;
           document.getElementById('avatar-preview').src = uploadedAvatarBase64;
         };
@@ -191,7 +303,6 @@
       }
     };
 
-    // Hex Color Input Update
     window.updateBorderColor = function(hex) {
       if(/^#[0-9A-F]{6}$/i.test(hex)) {
         document.getElementById('avatar-container').style.borderColor = hex;
@@ -204,83 +315,165 @@
       document.getElementById('avatar-container').style.borderColor = color;
     };
 
-    // Post File Attachment
-    window.handlePostFileSelect = function(e) {
+    window.handlePostMediaSelect = function(e) {
       const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(evt) {
-          uploadedPostImageBase64 = evt.target.result;
-          const img = document.getElementById('post-preview');
-          img.src = uploadedPostImageBase64;
-          img.classList.remove('hidden');
-        };
-        reader.readAsDataURL(file);
+      if (!file) return;
+
+      const isVideo = file.type.startsWith('video');
+      if (isVideo && file.size > (1 * 1024 * 1024)) {
+        alert(`❌ วิดีโอขนาดใหญ่เกินไป! (${(file.size / (1024 * 1024)).toFixed(2)} MB)\nระบบจำกัดไม่เกิน 1MB`);
+        e.target.value = ""; 
+        return;
       }
+
+      mediaType = isVideo ? 'video' : 'image';
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedMediaBase64 = evt.target.result;
+        const container = document.getElementById('media-preview-container');
+        container.classList.remove('hidden');
+        container.innerHTML = mediaType === 'video' 
+          ? `<video src="${uploadedMediaBase64}" controls class="max-h-40 w-full"></video>`
+          : `<img src="${uploadedMediaBase64}" class="max-h-40 w-full object-cover">`;
+      };
+      reader.readAsDataURL(file);
     };
 
-    window.handleSignUp = function() {
-      const display = document.getElementById('signup-display').value;
-      const username = document.getElementById('signup-user').value;
+    window.setPostType = function(type) {
+      currentPostType = type;
+      document.getElementById('type-post-btn').className = type === 'post' ? "font-pixel text-xs text-rose-500 underline" : "font-pixel text-xs text-zinc-500";
+      document.getElementById('type-story-btn').className = type === 'story' ? "font-pixel text-xs text-rose-500 underline" : "font-pixel text-xs text-zinc-500";
+    };
+
+    window.handleSignUp = async function() {
+      const display = document.getElementById('signup-display').value.trim();
+      const username = document.getElementById('signup-user').value.trim();
       const borderColor = document.getElementById('signup-hex').value;
       const avatar = uploadedAvatarBase64 || 'https://via.placeholder.com/150/000000/e11d48?text=USER';
 
-      if(!display || !username) return alert('Fill required fields!');
+      if(!display || !username) return alert('กรอกข้อมูลให้ครบถ้วน!');
 
-      currentUser = { display, username, avatar, borderColor };
+      currentUser = { display, username, avatar, borderColor, isPrivate: false };
+
+      // บันทึกยูสเซอร์ลง Database เพื่อให้ระบบ Mention ดึงไปใช้ได้
+      await setDoc(doc(db, "users", username), currentUser);
+
       switchView('view-loading');
-      
-      setTimeout(() => {
-        switchView('view-main');
-        listenToFeed();
-        lucide.createIcons();
-      }, 2000);
+      setTimeout(() => { switchView('view-main'); initApp(); }, 1500);
     };
 
     window.handleSignIn = function() {
-      const username = document.getElementById('signin-user').value;
-      if(!username) return alert('Enter username!');
-      currentUser = { display: username, username: username, avatar: 'https://via.placeholder.com/150/000000/e11d48?text=USER', borderColor: '#e11d48' };
+      const username = document.getElementById('signin-user').value.trim();
+      if(!username) return alert('กรอก Username!');
+      currentUser = { display: username, username: username, avatar: 'https://via.placeholder.com/150/000000/e11d48?text=USER', borderColor: '#e11d48', isPrivate: false };
       switchView('view-main');
+      initApp();
+    };
+
+    function initApp() {
+      listenToUsers();
       listenToFeed();
       lucide.createIcons();
+    }
+
+    function loadProfileData() {
+      if(!currentUser) return;
+      document.getElementById('prof-avatar').src = currentUser.avatar;
+      document.getElementById('prof-avatar').style.borderColor = currentUser.borderColor;
+      document.getElementById('prof-display').innerText = currentUser.display;
+      document.getElementById('prof-user').innerText = "@" + currentUser.username;
+      
+      const myPosts = allPostsCache.filter(p => p.username === currentUser.username);
+      const myFeedContainer = document.getElementById('profile-posts-feed');
+      myFeedContainer.innerHTML = myPosts.length ? "" : `<div class="text-xs text-zinc-600 text-center py-4">No posts created yet.</div>`;
+      
+      myPosts.forEach(data => {
+        const card = createPostCard(data);
+        myFeedContainer.appendChild(card);
+      });
+    }
+
+    window.addProfileNote = function() {
+      const note = prompt("ข้อความ Note (24 ชม.):");
+      if(note) document.getElementById('profile-note-text').innerText = note;
+    };
+
+    window.togglePrivateProfile = function(val) {
+      if(currentUser) currentUser.isPrivate = val;
+      alert("ตั้งค่าโปรไฟล์ส่วนตัว: " + (val ? "เปิด" : "ปิด"));
     };
 
     function listenToFeed() {
       const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
       onSnapshot(q, (snapshot) => {
-        const container = document.getElementById('feed-container');
-        container.innerHTML = "";
-        snapshot.forEach(doc => {
-          const data = doc.data();
-          const card = document.createElement('div');
-          card.className = "bg-zinc-950 border border-rose-950 rounded-xl p-4 space-y-2 border-neon";
-          card.innerHTML = `
-            <div class="flex items-center gap-3">
-              <img src="${data.avatar}" class="w-9 h-9 rounded-full border-2 object-cover" style="border-color: ${data.borderColor || '#e11d48'}">
-              <div>
-                <div class="text-sm font-bold text-rose-400">${escapeHtml(data.display)}</div>
-                <div class="text-[10px] text-zinc-600">@${escapeHtml(data.username)}</div>
-              </div>
-            </div>
-            <p class="text-sm text-rose-100 leading-relaxed">${escapeHtml(data.text)}</p>
-            ${data.media ? `<img src="${data.media}" class="w-full rounded-lg border border-rose-900 mt-2 max-h-60 object-cover">` : ''}
-          `;
-          container.appendChild(card);
-        });
+        allPostsCache = [];
+        snapshot.forEach(doc => allPostsCache.push(doc.data()));
+        renderFeed(allPostsCache);
+
+        // เช็คการแจ้งเตือน
+        if(currentUser) {
+          const mentions = allPostsCache.filter(p => p.text.includes(`@${currentUser.username}`));
+          if(mentions.length > 0) {
+            const badge = document.getElementById('notif-badge');
+            badge.innerText = mentions.length;
+            badge.classList.remove('hidden');
+          }
+        }
       });
+    }
+
+    function renderFeed(posts) {
+      const container = document.getElementById('tab-feed');
+      container.innerHTML = "";
+      posts.forEach(data => {
+        const card = createPostCard(data);
+        container.appendChild(card);
+      });
+    }
+
+    function createPostCard(data) {
+      const card = document.createElement('div');
+      card.className = "bg-zinc-950 border border-rose-950 rounded-xl p-4 space-y-2 border-neon";
+      
+      let mediaHTML = "";
+      if(data.media) {
+        mediaHTML = data.mediaType === 'video' 
+          ? `<video src="${data.media}" controls class="w-full rounded-lg border border-rose-900 mt-2 max-h-60"></video>`
+          : `<img src="${data.media}" class="w-full rounded-lg border border-rose-900 mt-2 max-h-60 object-cover">`;
+      }
+
+      // Format Text เพื่อแสดงผล @mention เป็นสีชมพูเรืองแสง
+      let formattedText = escapeHtml(data.text).replace(/@(\w+)/g, '<span class="text-rose-400 font-bold hover:underline cursor-pointer">@$1</span>');
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="${data.avatar}" class="w-9 h-9 rounded-full border-2 object-cover" style="border-color: ${data.borderColor || '#e11d48'}">
+            <div>
+              <div class="text-sm font-bold text-rose-400">${escapeHtml(data.display)}</div>
+              <div class="text-[10px] text-zinc-600">@${escapeHtml(data.username)}</div>
+            </div>
+          </div>
+          ${data.postType === 'story' ? '<span class="text-[9px] bg-rose-950 border border-rose-600 text-rose-400 px-2 py-0.5 rounded font-pixel">STORY</span>' : ''}
+        </div>
+        <p class="text-sm text-rose-100 leading-relaxed">${formattedText}</p>
+        ${mediaHTML}
+      `;
+      return card;
     }
 
     window.openPostModal = () => document.getElementById('modal-post').classList.remove('hidden');
     window.closePostModal = () => {
       document.getElementById('modal-post').classList.add('hidden');
-      uploadedPostImageBase64 = "";
-      document.getElementById('post-preview').classList.add('hidden');
+      uploadedMediaBase64 = "";
+      document.getElementById('post-file-input').value = "";
+      document.getElementById('media-preview-container').classList.add('hidden');
+      document.getElementById('mention-dropdown').classList.add('hidden');
     };
 
     window.submitPost = async function() {
       const text = document.getElementById('post-text').value;
-      if(!text) return;
+      if(!text && !uploadedMediaBase64) return alert("กรุณาใส่ข้อความหรือแนบไฟล์");
 
       await addDoc(collection(db, "posts"), {
         display: currentUser.display,
@@ -288,7 +481,9 @@
         avatar: currentUser.avatar,
         borderColor: currentUser.borderColor,
         text: text,
-        media: uploadedPostImageBase64,
+        media: uploadedMediaBase64,
+        mediaType: mediaType,
+        postType: currentPostType,
         createdAt: serverTimestamp()
       });
 
@@ -300,6 +495,7 @@
       return str ? str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : '';
     }
 
+    // Background Matrix Effect
     const canvas = document.getElementById('bg-canvas');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
