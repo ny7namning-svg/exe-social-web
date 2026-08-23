@@ -1,75 +1,140 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EXE Social Web</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
-    body {
-      font-family: 'Prompt', sans-serif;
-    }
+    body { font-family: 'Rajdhani', sans-serif; background-color: #050505; color: #e11d48; }
+    .font-pixel { font-family: 'Press Start 2P', cursive; }
+    .neon-red { text-shadow: 0 0 8px rgba(225, 29, 72, 0.8), 0 0 20px rgba(225, 29, 72, 0.4); }
+    .border-neon { box-shadow: 0 0 10px rgba(225, 29, 72, 0.3); border-color: #e11d48; }
+    .floating { animation: float 4s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+    .zoom-in { animation: zoomIn 0.5s ease-forward; }
+    @keyframes zoomIn { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col items-center p-4">
+<body class="min-h-screen overflow-x-hidden relative">
 
-  <!-- Main Container -->
-  <div class="w-full max-w-md bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl p-6 flex flex-col gap-6 my-auto">
-    
-    <!-- Header -->
-    <div class="flex items-center justify-between border-b border-slate-700 pb-4">
-      <div class="flex items-center gap-2">
-        <i data-lucide="share-2" class="text-indigo-400 w-6 h-6"></i>
-        <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">EXE Social Web</h1>
-      </div>
-      <span class="text-xs bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-2.5 py-1 rounded-full font-medium">Online</span>
+  <!-- Background Canvas FX -->
+  <canvas id="bg-canvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-40"></canvas>
+
+  <!-- 1. LANDING PAGE -->
+  <section id="view-landing" class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+    <div class="floating mb-12">
+      <h1 class="font-pixel text-3xl md:text-5xl text-rose-600 neon-red mb-4 tracking-wider">EXE SOCIAL WEB</h1>
+      <p class="text-rose-900 font-mono text-sm tracking-widest">[ SYSTEM VERSION 1.0.0 ONLINE ]</p>
     </div>
+    <div class="flex flex-col sm:flex-row gap-6 w-full max-w-xs">
+      <button onclick="switchView('view-signin')" class="w-full bg-transparent hover:bg-rose-950/50 text-rose-500 font-bold py-3 border-2 border-rose-600 rounded-lg border-neon transition-all">SIGN IN</button>
+      <button onclick="triggerSignUpZoom()" class="w-full bg-rose-600 hover:bg-rose-700 text-black font-bold py-3 rounded-lg border-neon transition-all font-pixel text-xs flex items-center justify-center">SIGN UP</button>
+    </div>
+  </section>
 
-    <!-- Feed / Posts Container -->
-    <div id="posts-container" class="flex flex-col gap-4 max-h-[60vh] overflow-y-auto pr-1">
-      <div class="text-center py-8 text-slate-400 text-sm">
-        กำลังโหลดโพสต์...
+  <!-- 2. SIGN IN PAGE -->
+  <section id="view-signin" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="w-full max-w-md bg-black/80 border border-rose-800 border-neon rounded-xl p-8 backdrop-blur-md">
+      <h2 class="font-pixel text-xl text-rose-600 neon-red mb-6 text-center">SYSTEM ACCESS</h2>
+      <div class="space-y-4">
+        <input type="text" id="signin-user" placeholder="Username / Email" class="w-full bg-zinc-950 border border-rose-900 rounded px-4 py-2 text-rose-200 focus:outline-none focus:border-rose-500">
+        <input type="password" id="signin-pass" placeholder="Password" class="w-full bg-zinc-950 border border-rose-900 rounded px-4 py-2 text-rose-200 focus:outline-none focus:border-rose-500">
+        <button onclick="handleSignIn()" class="w-full bg-rose-600 text-black font-bold py-3 rounded border-neon hover:bg-rose-500">ENTER SYSTEM</button>
+        <button onclick="switchView('view-landing')" class="w-full text-zinc-500 text-sm hover:text-rose-400">Back</button>
       </div>
     </div>
+  </section>
 
-    <!-- Create Post Form -->
-    <form id="post-form" class="flex flex-col gap-3 pt-2 border-t border-slate-700">
-      <div class="flex gap-2">
-        <input 
-          type="text" 
-          id="username-input" 
-          placeholder="ชื่อของคุณ..." 
-          required 
-          class="w-1/3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
-        />
-        <input 
-          type="text" 
-          id="content-input" 
-          placeholder="คิดอะไรอยู่..." 
-          required 
-          class="w-2/3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
-        />
+  <!-- 3. SIGN UP PAGE -->
+  <section id="view-signup" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="w-full max-w-md bg-black/90 border border-rose-800 border-neon rounded-xl p-6 backdrop-blur-md space-y-4">
+      <h2 class="font-pixel text-lg text-rose-600 neon-red text-center">NEW IDENTITY</h2>
+      <div>
+        <label class="text-xs text-rose-400">Display Name</label>
+        <input type="text" id="signup-display" placeholder="Cyber Phantom" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none focus:border-rose-500">
       </div>
-      <button 
-        type="submit" 
-        class="w-full bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-white font-medium py-2.5 rounded-xl text-sm shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2 active:scale-[0.98]">
-        <i data-lucide="send" class="w-4 h-4"></i>
-        <span>โพสต์ข้อความ</span>
+      <div>
+        <label class="text-xs text-rose-400">Username</label>
+        <input type="text" id="signup-user" placeholder="phantom_01" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none focus:border-rose-500">
+      </div>
+      <div>
+        <label class="text-xs text-rose-400">Password</label>
+        <input type="password" id="signup-pass" placeholder="••••••••" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none focus:border-rose-500">
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-full border-2 border-rose-600 overflow-hidden bg-zinc-900 flex items-center justify-center">
+          <img id="avatar-preview" src="https://via.placeholder.com/150/000000/e11d48?text=AVATAR" class="w-full h-full object-cover">
+        </div>
+        <div class="flex-1">
+          <label class="text-xs text-rose-400">Avatar Image URL</label>
+          <input type="text" id="signup-avatar" placeholder="https://..." onchange="updateAvatarPreview(this.value)" class="w-full bg-zinc-950 border border-rose-900 rounded px-2 py-1 text-xs text-rose-200">
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <label class="text-xs text-rose-400">Theme Color (Hex):</label>
+        <input type="color" id="signup-color" value="#e11d48" class="bg-transparent border-none w-8 h-8 cursor-pointer">
+      </div>
+      <button onclick="handleSignUp()" class="w-full bg-rose-600 text-black font-bold py-2.5 rounded border-neon hover:bg-rose-500 font-pixel text-xs">CREATE ACCOUNT</button>
+      <button onclick="switchView('view-landing')" class="w-full text-zinc-500 text-xs hover:text-rose-400">Cancel</button>
+    </div>
+  </section>
+
+  <!-- 4. LOADING SCREEN -->
+  <section id="view-loading" class="hidden min-h-screen flex flex-col items-center justify-center p-6 text-center bg-black">
+    <div class="font-mono text-rose-600 text-xs animate-pulse mb-4 tracking-widest" id="binary-stream">11011001 01000101 11010011</div>
+    <div class="w-12 h-12 border-4 border-rose-900 border-t-rose-600 rounded-full animate-spin mb-4"></div>
+    <div class="font-pixel text-rose-500 text-sm neon-red">LOADING SYSTEM...</div>
+  </section>
+
+  <!-- 5. MAIN APP FEED -->
+  <section id="view-main" class="hidden min-h-screen flex flex-col pb-20">
+    <!-- Top Bar -->
+    <header class="bg-black/90 border-b border-rose-900 p-4 sticky top-0 z-40 flex items-center justify-between backdrop-blur-md">
+      <h1 class="font-pixel text-sm text-rose-600 neon-red">EXE SOCIAL</h1>
+      <div class="flex items-center gap-2 bg-zinc-950 border border-rose-900 rounded-full px-3 py-1 w-1/2">
+        <i data-lucide="search" class="w-4 h-4 text-rose-600"></i>
+        <input type="text" id="search-input" placeholder="Search users or #tags..." class="bg-transparent text-xs text-rose-200 w-full focus:outline-none">
+      </div>
+    </header>
+
+    <!-- Main Feed Content -->
+    <main class="flex-1 max-w-lg w-full mx-auto p-4 space-y-4" id="feed-container">
+      <div class="text-center text-rose-900 text-xs font-mono py-8">INITIALIZING FEED DATA...</div>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 w-full bg-black/95 border-t border-rose-900 p-3 flex justify-around items-center z-40">
+      <button onclick="showFeed()" class="text-rose-500 flex flex-col items-center"><i data-lucide="home"></i></button>
+      <button onclick="openPostModal()" class="bg-rose-600 text-black rounded-full p-2 border-neon"><i data-lucide="plus"></i></button>
+      <button onclick="openNotifications()" class="relative text-rose-500 flex flex-col items-center">
+        <i data-lucide="bell"></i>
+        <span id="notif-badge" class="hidden absolute -top-1 -right-1 bg-rose-600 text-black font-bold text-[9px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
       </button>
-    </form>
+      <button onclick="openProfile()" class="text-rose-500 flex flex-col items-center"><i data-lucide="user"></i></button>
+    </nav>
+  </section>
 
+  <!-- POST CREATION MODAL -->
+  <div id="modal-post" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-zinc-950 border border-rose-800 rounded-xl p-4 space-y-4">
+      <div class="flex justify-between items-center border-b border-rose-900 pb-2">
+        <span class="font-pixel text-xs text-rose-500">NEW POST</span>
+        <button onclick="closePostModal()" class="text-rose-500"><i data-lucide="x"></i></button>
+      </div>
+      <textarea id="post-text" placeholder="Type message... Use #hashtags or @mentions" class="w-full bg-black border border-rose-900 rounded p-3 text-sm text-rose-100 h-28 focus:outline-none focus:border-rose-600"></textarea>
+      <input type="text" id="post-media" placeholder="Image URL (Optional)" class="w-full bg-black border border-rose-900 rounded px-3 py-2 text-xs text-rose-200">
+      <button onclick="submitPost()" class="w-full bg-rose-600 text-black font-bold py-2 rounded border-neon hover:bg-rose-500">PUBLISH POST</button>
+    </div>
   </div>
 
-  <!-- Firebase Scripts -->
+  <!-- Firebase Integration -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    // Firebase Configuration
     const firebaseConfig = {
       apiKey: "AIzaSyCxKZEVdaj079LITp3LsoYZ...",
       authDomain: "exe-social.firebaseapp.com",
@@ -80,66 +145,129 @@
       measurementId: "G-0KVC0VY4M5"
     };
 
-    // Initialize Firebase & Firestore
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const postsRef = collection(db, "posts");
+    let currentUser = null;
 
-    const postsContainer = document.getElementById("posts-container");
-    const postForm = document.getElementById("post-form");
-    const usernameInput = document.getElementById("username-input");
-    const contentInput = document.getElementById("content-input");
+    // View Navigation Logic
+    window.switchView = function(viewId) {
+      document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(viewId).classList.remove('hidden');
+    };
 
-    // Real-time Posts Listener
-    const q = query(postsRef, orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-      postsContainer.innerHTML = "";
-      if (snapshot.empty) {
-        postsContainer.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm">ยังไม่มีโพสต์ เริ่มโพสต์เป็นคนแรกเลย!</div>`;
-        return;
-      }
-      snapshot.forEach((doc) => {
-        const data = doc.data();
-        const postElement = document.createElement("div");
-        postElement.className = "bg-slate-900/60 border border-slate-700/60 p-4 rounded-xl flex flex-col gap-1.5 backdrop-blur-sm";
-        postElement.innerHTML = `
-          <div class="flex justify-between items-center">
-            <span class="font-semibold text-indigo-400 text-sm">${escapeHtml(data.username || "ผู้ใช้ไม่ระบุชื่อ")}</span>
-            <span class="text-[10px] text-slate-500">${data.createdAt ? new Date(data.createdAt.seconds * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : 'เมื่อครู่'}</span>
-          </div>
-          <p class="text-slate-200 text-sm leading-relaxed break-words">${escapeHtml(data.content || "")}</p>
-        `;
-        postsContainer.appendChild(postElement);
-      });
-    });
+    window.triggerSignUpZoom = function() {
+      const landing = document.getElementById('view-landing');
+      landing.classList.add('zoom-in');
+      setTimeout(() => {
+        landing.classList.remove('zoom-in');
+        switchView('view-signup');
+      }, 450);
+    };
 
-    // Create New Post
-    postForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const username = usernameInput.value.trim();
-      const content = contentInput.value.trim();
+    window.updateAvatarPreview = function(url) {
+      if(url) document.getElementById('avatar-preview').src = url;
+    };
 
-      if (!username || !content) return;
+    window.handleSignUp = function() {
+      const display = document.getElementById('signup-display').value;
+      const username = document.getElementById('signup-user').value;
+      const avatar = document.getElementById('signup-avatar').value || 'https://via.placeholder.com/150/000000/e11d48?text=USER';
 
-      try {
-        await addDoc(postsRef, {
-          username: username,
-          content: content,
-          createdAt: serverTimestamp()
+      if(!display || !username) return alert('Fill required fields!');
+
+      currentUser = { display, username, avatar };
+      switchView('view-loading');
+      
+      setTimeout(() => {
+        switchView('view-main');
+        listenToFeed();
+        lucide.createIcons();
+      }, 2000);
+    };
+
+    window.handleSignIn = function() {
+      const username = document.getElementById('signin-user').value;
+      if(!username) return alert('Enter username!');
+      currentUser = { display: username, username: username, avatar: 'https://via.placeholder.com/150/000000/e11d48?text=USER' };
+      switchView('view-main');
+      listenToFeed();
+      lucide.createIcons();
+    };
+
+    // Feed & Posts Handler
+    function listenToFeed() {
+      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+      onSnapshot(q, (snapshot) => {
+        const container = document.getElementById('feed-container');
+        container.innerHTML = "";
+        snapshot.forEach(doc => {
+          const data = doc.data();
+          const card = document.createElement('div');
+          card.className = "bg-zinc-950 border border-rose-950 rounded-xl p-4 space-y-2 border-neon";
+          card.innerHTML = `
+            <div class="flex items-center gap-3">
+              <img src="${data.avatar}" class="w-8 h-8 rounded-full border border-rose-600 object-cover">
+              <div>
+                <div class="text-sm font-bold text-rose-400">${escapeHtml(data.display)}</div>
+                <div class="text-[10px] text-zinc-600">@${escapeHtml(data.username)}</div>
+              </div>
+            </div>
+            <p class="text-sm text-rose-100 leading-relaxed">${escapeHtml(data.text)}</p>
+            ${data.media ? `<img src="${data.media}" class="w-full rounded-lg border border-rose-900 mt-2 max-h-60 object-cover">` : ''}
+          `;
+          container.appendChild(card);
         });
-        contentInput.value = "";
-      } catch (err) {
-        console.error("Error adding post: ", err);
-        alert("เกิดข้อผิดพลาดในการโพสต์ ลองอีกครั้ง!");
-      }
-    });
-
-    // Utility function to prevent XSS
-    function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      });
     }
 
-    // Render Lucide Icons
+    window.openPostModal = () => document.getElementById('modal-post').classList.remove('hidden');
+    window.closePostModal = () => document.getElementById('modal-post').classList.add('hidden');
+
+    window.submitPost = async function() {
+      const text = document.getElementById('post-text').value;
+      const media = document.getElementById('post-media').value;
+      if(!text) return;
+
+      await addDoc(collection(db, "posts"), {
+        display: currentUser.display,
+        username: currentUser.username,
+        avatar: currentUser.avatar,
+        text: text,
+        media: media,
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById('post-text').value = '';
+      document.getElementById('post-media').value = '';
+      closePostModal();
+    };
+
+    function escapeHtml(str) {
+      return str ? str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : '';
+    }
+
+    // Background Canvas Matrix/Digital Effect
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const chars = "1010101EXE_HACK_01";
+    const drops = Array(Math.floor(canvas.width / 20)).fill(1);
+
+    function drawCanvas() {
+      ctx.fillStyle = "rgba(5, 5, 5, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#e11d48";
+      ctx.font = "12px monospace";
+      drops.forEach((y, i) => {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * 20, y * 20);
+        if (y * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      });
+    }
+    setInterval(drawCanvas, 50);
+
     lucide.createIcons();
   </script>
 </body>
