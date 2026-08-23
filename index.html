@@ -3,521 +3,3720 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EXE Social Web</title>
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="EXE Social Web">
+  <title>EXE SOCIAL // SYSTEM</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    body { font-family: 'Rajdhani', sans-serif; background-color: #050505; color: #e11d48; }
-    .font-pixel { font-family: 'Press Start 2P', cursive; }
-    .neon-red { text-shadow: 0 0 8px rgba(225, 29, 72, 0.8), 0 0 20px rgba(225, 29, 72, 0.4); }
-    .border-neon { box-shadow: 0 0 10px rgba(225, 29, 72, 0.3); }
-    .floating { animation: float 4s ease-in-out infinite; }
-    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+    :root {
+      --neon: #e11d48;
+      --neon-dark: #881337;
+      --neon-light: #fb7185;
+      --bg: #050505;
+      --panel: rgba(10,10,10,.92);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg);
+      color: var(--neon);
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    .font-pixel {
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    .neon-red {
+      text-shadow:
+        0 0 8px rgba(225,29,72,.8),
+        0 0 20px rgba(225,29,72,.4);
+    }
+
+    .border-neon {
+      box-shadow:
+        0 0 10px rgba(225,29,72,.25),
+        inset 0 0 10px rgba(225,29,72,.03);
+    }
+
+    .glow {
+      box-shadow:
+        0 0 5px var(--neon),
+        0 0 20px rgba(225,29,72,.35);
+    }
+
+    .floating {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .scanlines::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.015) 0,
+        rgba(255,255,255,.015) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      opacity: .25;
+    }
+
+    .system-card {
+      background: rgba(8,8,8,.9);
+      border: 1px solid #4c0519;
+      box-shadow:
+        0 0 20px rgba(225,29,72,.08),
+        inset 0 0 20px rgba(225,29,72,.015);
+      backdrop-filter: blur(12px);
+    }
+
+    .input-exe {
+      width: 100%;
+      background: #030303;
+      border: 1px solid #4c0519;
+      color: #fecdd3;
+      border-radius: 8px;
+      padding: 11px 13px;
+      outline: none;
+      transition: .2s;
+    }
+
+    .input-exe:focus {
+      border-color: var(--neon);
+      box-shadow: 0 0 12px rgba(225,29,72,.18);
+    }
+
+    .btn-exe {
+      border: 1px solid var(--neon);
+      transition: .2s;
+    }
+
+    .btn-exe:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 15px rgba(225,29,72,.3);
+    }
+
+    .story-ring {
+      padding: 2px;
+      border-radius: 999px;
+      background: linear-gradient(135deg,#e11d48,#fb7185,#4c0519);
+    }
+
+    .story-ring img {
+      border: 2px solid #050505;
+    }
+
+    .post-card {
+      transition: .2s;
+    }
+
+    .post-card:hover {
+      border-color: #881337;
+      transform: translateY(-1px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .scrollbar::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .scrollbar::-webkit-scrollbar-track {
+      background: #050505;
+    }
+
+    .scrollbar::-webkit-scrollbar-thumb {
+      background: #4c0519;
+      border-radius: 99px;
+    }
+
+    .danger {
+      color: #fb7185;
+    }
+
+    .success {
+      color: #86efac;
+    }
+
+    #toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(360px, calc(100vw - 40px));
+    }
+
+    .toast {
+      background: rgba(5,5,5,.96);
+      border: 1px solid #881337;
+      border-left: 4px solid var(--neon);
+      padding: 12px;
+      border-radius: 8px;
+      color: #fecdd3;
+      box-shadow: 0 0 20px rgba(225,29,72,.15);
+      animation: toastIn .2s ease;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .modal-backdrop {
+      background: rgba(0,0,0,.88);
+      backdrop-filter: blur(8px);
+    }
   </style>
 </head>
-<body class="min-h-screen overflow-x-hidden relative">
 
-  <canvas id="bg-canvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-40"></canvas>
+<body class="min-h-screen overflow-x-hidden scanlines">
 
-  <!-- LANDING SECTION -->
-  <section id="view-landing" class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
-    <div class="floating mb-12">
-      <h1 class="font-pixel text-3xl md:text-5xl text-rose-600 neon-red mb-4 tracking-wider">EXE SOCIAL WEB</h1>
-      <p class="text-rose-900 font-mono text-sm tracking-widest">[ SYSTEM VERSION 1.0.0 ONLINE ]</p>
+<canvas
+  id="bg-canvas"
+  class="fixed inset-0 w-full h-full -z-10 pointer-events-none opacity-30">
+</canvas>
+
+<div id="toast-container"></div>
+
+<!-- =========================================================
+     LANDING
+========================================================= -->
+
+<section id="view-landing"
+  class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+
+  <div class="floating mb-12">
+    <div class="text-[9px] text-rose-900 font-mono tracking-[.4em] mb-5">
+      // SECURE NETWORK
     </div>
-    <div class="flex flex-col sm:flex-row gap-6 w-full max-w-xs">
-      <button onclick="switchView('view-signin')" class="w-full bg-transparent hover:bg-rose-950/50 text-rose-500 font-bold py-3 border-2 border-rose-600 rounded-lg border-neon transition-all">SIGN IN</button>
-      <button onclick="switchView('view-signup')" class="w-full bg-rose-600 hover:bg-rose-700 text-black font-bold py-3 rounded-lg border-neon transition-all font-pixel text-xs">SIGN UP</button>
-    </div>
-  </section>
 
-  <!-- SIGN IN SECTION -->
-  <section id="view-signin" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
-    <div class="w-full max-w-md bg-black/80 border border-rose-800 border-neon rounded-xl p-8 backdrop-blur-md space-y-4">
-      <h2 class="font-pixel text-xl text-rose-600 neon-red text-center">SYSTEM ACCESS</h2>
-      <input type="text" id="signin-user" placeholder="Username" class="w-full bg-zinc-950 border border-rose-900 rounded px-4 py-2 text-rose-200 focus:outline-none">
-      <input type="password" id="signin-pass" placeholder="Password" class="w-full bg-zinc-950 border border-rose-900 rounded px-4 py-2 text-rose-200 focus:outline-none">
-      <button onclick="handleSignIn()" class="w-full bg-rose-600 text-black font-bold py-3 rounded border-neon">ENTER SYSTEM</button>
-      <button onclick="switchView('view-landing')" class="w-full text-zinc-500 text-sm">Back</button>
-    </div>
-  </section>
+    <h1 class="font-pixel text-2xl sm:text-4xl md:text-5xl text-rose-600 neon-red tracking-wider">
+      EXE SOCIAL
+    </h1>
 
-  <!-- SIGN UP SECTION -->
-  <section id="view-signup" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
-    <div class="w-full max-w-md bg-black/90 border border-rose-800 border-neon rounded-xl p-6 backdrop-blur-md space-y-4">
-      <h2 class="font-pixel text-lg text-rose-600 neon-red text-center">NEW IDENTITY</h2>
-      <input type="text" id="signup-display" placeholder="Display Name" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none">
-      <input type="text" id="signup-user" placeholder="Username" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none">
-      <input type="password" id="signup-pass" placeholder="Password" class="w-full bg-zinc-950 border border-rose-900 rounded px-3 py-1.5 text-rose-200 text-sm focus:outline-none">
-      
-      <div class="flex items-center gap-4">
-        <div id="avatar-container" class="w-16 h-16 rounded-full border-4 overflow-hidden bg-zinc-900 shrink-0" style="border-color: #e11d48;">
-          <img id="avatar-preview" src="https://via.placeholder.com/150/000000/e11d48?text=AVATAR" class="w-full h-full object-cover">
-        </div>
-        <div class="flex-1">
-          <input type="file" id="file-input" accept="image/*" onchange="handleFileSelect(event)" class="hidden">
-          <button onclick="document.getElementById('file-input').click()" class="bg-zinc-900 text-rose-400 border border-rose-900 text-xs px-3 py-1.5 rounded">Import Profile Image</button>
+    <p class="text-rose-900 font-mono text-[10px] sm:text-xs tracking-widest mt-5">
+      [ SYSTEM VERSION 2.0.0 ONLINE ]
+    </p>
+  </div>
+
+  <div class="flex flex-col sm:flex-row gap-4 w-full max-w-sm">
+    <button
+      onclick="showView('view-signin')"
+      class="w-full bg-transparent hover:bg-rose-950/40 text-rose-500 font-bold py-3 border-2 border-rose-600 rounded-lg btn-exe">
+      SIGN IN
+    </button>
+
+    <button
+      onclick="showView('view-signup')"
+      class="w-full bg-rose-600 hover:bg-rose-700 text-black font-bold py-3 rounded-lg btn-exe font-pixel text-[10px]">
+      SIGN UP
+    </button>
+  </div>
+
+  <div class="mt-10 text-[9px] text-zinc-700 font-mono">
+    CONNECTION STATUS:
+    <span class="text-green-600">READY</span>
+  </div>
+</section>
+
+<!-- =========================================================
+     SIGN IN
+========================================================= -->
+
+<section id="view-signin"
+  class="hidden min-h-screen flex items-center justify-center p-5">
+
+  <div class="system-card w-full max-w-md rounded-xl p-7 border-neon">
+
+    <div class="text-center mb-6">
+      <div class="text-[9px] text-zinc-600 font-mono mb-3">
+        AUTHENTICATION NODE
+      </div>
+
+      <h2 class="font-pixel text-lg text-rose-600 neon-red">
+        SYSTEM ACCESS
+      </h2>
+    </div>
+
+    <form onsubmit="signIn(event)" class="space-y-4">
+
+      <div>
+        <label class="text-[10px] text-rose-400 block mb-1">
+          EMAIL
+        </label>
+
+        <input
+          id="signin-email"
+          type="email"
+          autocomplete="email"
+          placeholder="user@example.com"
+          class="input-exe"
+          required>
+      </div>
+
+      <div>
+        <label class="text-[10px] text-rose-400 block mb-1">
+          PASSWORD
+        </label>
+
+        <input
+          id="signin-pass"
+          type="password"
+          autocomplete="current-password"
+          placeholder="••••••••"
+          class="input-exe"
+          required>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-rose-600 hover:bg-rose-700 text-black font-bold py-3 rounded btn-exe">
+        ENTER SYSTEM
+      </button>
+
+      <button
+        type="button"
+        onclick="resetPassword()"
+        class="w-full text-zinc-500 hover:text-rose-400 text-xs">
+        Forgot password?
+      </button>
+
+      <button
+        type="button"
+        onclick="showView('view-landing')"
+        class="w-full text-zinc-600 text-xs">
+        Back
+      </button>
+
+    </form>
+  </div>
+</section>
+
+<!-- =========================================================
+     SIGN UP
+========================================================= -->
+
+<section id="view-signup"
+  class="hidden min-h-screen flex items-center justify-center p-5">
+
+  <div class="system-card w-full max-w-md rounded-xl p-6 border-neon">
+
+    <div class="text-center mb-5">
+      <div class="text-[9px] text-zinc-600 font-mono mb-3">
+        USER CREATION PROTOCOL
+      </div>
+
+      <h2 class="font-pixel text-lg text-rose-600 neon-red">
+        NEW IDENTITY
+      </h2>
+    </div>
+
+    <form onsubmit="signUp(event)" class="space-y-4">
+
+      <div>
+        <label class="text-[10px] text-rose-400 block mb-1">
+          DISPLAY NAME
+        </label>
+
+        <input
+          id="signup-display"
+          type="text"
+          maxlength="40"
+          placeholder="Display Name"
+          class="input-exe"
+          required>
+      </div>
+
+      <div>
+        <label class="text-[10px] text-rose-400 block mb-1">
+          USERNAME
+        </label>
+
+        <input
+          id="signup-user"
+          type="text"
+          maxlength="20"
+          pattern="[A-Za-z0-9_]+"
+          placeholder="username"
+          class="input-exe"
+          required>
+
+        <div class="text-[9px] text-zinc-600 mt-1">
+          A-Z / 0-9 / underscore only
         </div>
       </div>
 
       <div>
-        <label class="text-xs text-rose-400 block mb-1">Border Hex Color</label>
-        <div class="flex gap-2 items-center">
-          <input type="text" id="signup-hex" value="#e11d48" oninput="updateBorderColor(this.value)" class="bg-zinc-950 border border-rose-900 rounded px-3 py-1 text-rose-200 text-xs w-full font-mono focus:outline-none">
-          <input type="color" id="hex-picker" value="#e11d48" oninput="syncHexInput(this.value)" class="bg-transparent border-none w-8 h-8 cursor-pointer shrink-0">
+        <label class="text-[10px] text-rose-400 block mb-1">
+          EMAIL
+        </label>
+
+        <input
+          id="signup-email"
+          type="email"
+          autocomplete="email"
+          placeholder="user@example.com"
+          class="input-exe"
+          required>
+      </div>
+
+      <div>
+        <label class="text-[10px] text-rose-400 block mb-1">
+          PASSWORD
+        </label>
+
+        <input
+          id="signup-pass"
+          type="password"
+          minlength="6"
+          autocomplete="new-password"
+          placeholder="Minimum 6 characters"
+          class="input-exe"
+          required>
+      </div>
+
+      <!-- Avatar -->
+
+      <div class="flex items-center gap-4">
+
+        <div
+          id="avatar-container"
+          class="w-16 h-16 rounded-full border-4 overflow-hidden bg-zinc-900 shrink-0"
+          style="border-color:#e11d48">
+
+          <img
+            id="avatar-preview"
+            src="https://placehold.co/150/000000/e11d48?text=USER"
+            alt="Avatar preview"
+            class="w-full h-full object-cover">
+        </div>
+
+        <div class="flex-1">
+
+          <input
+            type="file"
+            id="avatar-input"
+            accept="image/png,image/jpeg,image/webp"
+            class="hidden"
+            onchange="previewAvatar(event)">
+
+          <button
+            type="button"
+            onclick="document.getElementById('avatar-input').click()"
+            class="bg-zinc-900 text-rose-400 border border-rose-900 text-xs px-3 py-2 rounded btn-exe">
+            IMPORT AVATAR
+          </button>
+
+          <div class="text-[9px] text-zinc-600 mt-1">
+            JPG / PNG / WEBP
+          </div>
         </div>
       </div>
 
-      <button onclick="handleSignUp()" class="w-full bg-rose-600 text-black font-bold py-2.5 rounded border-neon font-pixel text-xs">CREATE ACCOUNT</button>
-      <button onclick="switchView('view-landing')" class="w-full text-zinc-500 text-xs">Cancel</button>
-    </div>
-  </section>
+      <!-- Border Color -->
 
-  <!-- LOADING SECTION -->
-  <section id="view-loading" class="hidden min-h-screen flex flex-col items-center justify-center p-6 text-center bg-black">
-    <div class="font-mono text-rose-600 text-xs animate-pulse mb-4 tracking-widest">11011001 01000101 11010011</div>
-    <div class="w-12 h-12 border-4 border-rose-900 border-t-rose-600 rounded-full animate-spin mb-4"></div>
-    <div class="font-pixel text-rose-500 text-sm neon-red">LOADING SYSTEM...</div>
-  </section>
+      <div>
 
-  <!-- MAIN APPLICATION SECTION -->
-  <section id="view-main" class="hidden min-h-screen flex flex-col pb-20">
-    <!-- Header with Search functionality -->
-    <header class="bg-black/90 border-b border-rose-900 p-4 sticky top-0 z-40 flex items-center justify-between backdrop-blur-md">
-      <h1 class="font-pixel text-sm text-rose-600 neon-red">EXE SOCIAL</h1>
-      <div class="flex items-center gap-2 bg-zinc-950 border border-rose-900 rounded-full px-3 py-1 w-1/2">
-        <i data-lucide="search" class="w-4 h-4 text-rose-600"></i>
-        <input type="text" id="search-input" oninput="filterPosts(this.value)" placeholder="Search post, #tag, @user..." class="bg-transparent text-xs text-rose-200 w-full focus:outline-none">
-      </div>
-    </header>
+        <label class="text-[10px] text-rose-400 block mb-1">
+          PROFILE BORDER
+        </label>
 
-    <!-- Tab 1: Feed -->
-    <main id="tab-feed" class="flex-1 max-w-lg w-full mx-auto p-4 space-y-4"></main>
+        <div class="flex gap-2">
 
-    <!-- Tab 2: Profile -->
-    <main id="tab-profile" class="hidden flex-1 max-w-lg w-full mx-auto p-4 space-y-6">
-      <div class="bg-zinc-950 border border-rose-900 rounded-xl p-6 border-neon space-y-4 text-center relative">
-        <div onclick="addProfileNote()" class="absolute -top-3 left-6 bg-rose-950 border border-rose-600 rounded-full px-3 py-1 text-[10px] text-rose-300 cursor-pointer shadow-lg hover:bg-rose-900">
-          💬 <span id="profile-note-text">Click to set 24h Note...</span>
-        </div>
-        
-        <div class="flex justify-center mt-2">
-          <img id="prof-avatar" src="" class="w-20 h-20 rounded-full border-4 object-cover">
-        </div>
-        <div>
-          <h2 id="prof-display" class="font-bold text-lg text-rose-400"></h2>
-          <p id="prof-user" class="text-xs text-zinc-500 font-mono"></p>
-        </div>
-        <div class="flex items-center justify-between text-xs px-2 pt-2 border-t border-rose-900/50">
-          <span class="text-rose-300">Private Profile</span>
-          <input type="checkbox" id="private-toggle" onchange="togglePrivateProfile(this.checked)" class="accent-rose-600 w-4 h-4 cursor-pointer">
+          <input
+            id="signup-hex"
+            value="#e11d48"
+            maxlength="7"
+            oninput="changeBorderColor(this.value)"
+            class="input-exe font-mono">
+
+          <input
+            id="color-picker"
+            type="color"
+            value="#e11d48"
+            oninput="syncColor(this.value)"
+            class="w-12 h-11 bg-black border border-rose-900 rounded cursor-pointer">
         </div>
       </div>
-      <div class="font-pixel text-xs text-rose-600">MY POSTS</div>
-      <div id="profile-posts-feed" class="space-y-4"></div>
-    </main>
 
-    <!-- Tab 3: Notifications -->
-    <main id="tab-notif" class="hidden flex-1 max-w-lg w-full mx-auto p-4 space-y-4">
-      <div class="text-xs font-pixel text-rose-600 mb-4">NOTIFICATIONS</div>
-      <div id="notif-list" class="space-y-2"></div>
-    </main>
-
-    <!-- Navigation -->
-    <nav class="fixed bottom-0 left-0 w-full bg-black/95 border-t border-rose-900 p-3 flex justify-around items-center z-40">
-      <button onclick="switchTab('feed')" class="text-rose-500 hover:text-rose-400"><i data-lucide="home"></i></button>
-      <button onclick="openPostModal()" class="bg-rose-600 text-black rounded-full p-2 border-neon hover:bg-rose-500"><i data-lucide="plus"></i></button>
-      <button onclick="switchTab('notif')" class="relative text-rose-500 hover:text-rose-400">
-        <i data-lucide="bell"></i>
-        <span id="notif-badge" class="hidden absolute -top-1 -right-1 bg-rose-600 text-black font-bold text-[9px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+      <button
+        type="submit"
+        class="w-full bg-rose-600 hover:bg-rose-700 text-black font-bold py-3 rounded btn-exe font-pixel text-[9px]">
+        CREATE ACCOUNT
       </button>
-      <button onclick="switchTab('profile')" class="text-rose-500 hover:text-rose-400"><i data-lucide="user"></i></button>
-    </nav>
-  </section>
 
-  <!-- POST / STORY MODAL -->
-  <div id="modal-post" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-zinc-950 border border-rose-800 rounded-xl p-4 space-y-4 relative">
-      <div class="flex justify-between items-center border-b border-rose-900 pb-2">
-        <div class="flex gap-4">
-          <button id="type-post-btn" onclick="setPostType('post')" class="font-pixel text-xs text-rose-500 underline">POST</button>
-          <button id="type-story-btn" onclick="setPostType('story')" class="font-pixel text-xs text-zinc-500">STORY (24H)</button>
-        </div>
-        <button onclick="closePostModal()" class="text-rose-500"><i data-lucide="x"></i></button>
-      </div>
+      <button
+        type="button"
+        onclick="showView('view-landing')"
+        class="w-full text-zinc-600 text-xs">
+        Cancel
+      </button>
 
-      <!-- Mention Dropdown Menu -->
-      <div class="relative">
-        <textarea id="post-text" oninput="handleMentionInput(this)" placeholder="Type message... Use @username to tag people" class="w-full bg-black border border-rose-900 rounded p-3 text-sm text-rose-100 h-24 focus:outline-none resize-none"></textarea>
-        <div id="mention-dropdown" class="hidden absolute left-0 bottom-full mb-1 w-full bg-zinc-900 border border-rose-700 rounded-lg max-h-36 overflow-y-auto z-50 shadow-xl"></div>
-      </div>
-      
-      <!-- Upload Section -->
-      <div class="space-y-1">
-        <input type="file" id="post-file-input" accept="image/*,video/*" onchange="handlePostMediaSelect(event)" class="hidden">
-        <button onclick="document.getElementById('post-file-input').click()" class="bg-zinc-900 hover:bg-zinc-800 text-rose-400 border border-rose-900 text-xs px-3 py-2 rounded flex items-center gap-1.5 w-full justify-center">
-          <i data-lucide="paperclip" class="w-4 h-4"></i> Attach Image or Video (Max 1MB)
-        </button>
-        <div id="media-preview-container" class="hidden mt-2 border border-rose-900 rounded overflow-hidden"></div>
-      </div>
+    </form>
+  </div>
+</section>
 
-      <button onclick="submitPost()" class="w-full bg-rose-600 text-black font-bold py-2 rounded border-neon">PUBLISH</button>
-    </div>
+<!-- =========================================================
+     LOADING
+========================================================= -->
+
+<section id="view-loading"
+  class="hidden min-h-screen items-center justify-center flex-col bg-black">
+
+  <div class="font-mono text-rose-600 text-xs animate-pulse mb-5 tracking-widest">
+    11011001 01000101 11010011
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, setDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  <div class="w-12 h-12 border-4 border-rose-950 border-t-rose-600 rounded-full animate-spin mb-5"></div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCxKZEVdaj079LITp3LsoYZ...",
-      authDomain: "exe-social.firebaseapp.com",
-      projectId: "exe-social",
-      storageBucket: "exe-social.firebasestorage.app",
-      messagingSenderId: "749293579369",
-      appId: "1:749293579369:web:e92fec618e...",
-      measurementId: "G-0KVC0VY4M5"
-    };
+  <div class="font-pixel text-rose-500 text-xs neon-red">
+    LOADING SYSTEM...
+  </div>
+</section>
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+<!-- =========================================================
+     MAIN APPLICATION
+========================================================= -->
 
-    let currentUser = null;
-    let allUsers = [];
-    let allPostsCache = [];
-    let uploadedAvatarBase64 = "";
-    let uploadedMediaBase64 = "";
-    let mediaType = ""; 
-    let currentPostType = "post";
+<section id="view-main"
+  class="hidden min-h-screen pb-24">
 
-    window.switchView = function(v) {
-      document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
-      document.getElementById(v).classList.remove('hidden');
-    };
+  <!-- Header -->
 
-    window.switchTab = function(t) {
-      document.getElementById('tab-feed').classList.add('hidden');
-      document.getElementById('tab-profile').classList.add('hidden');
-      document.getElementById('tab-notif').classList.add('hidden');
-      document.getElementById('tab-' + t).classList.remove('hidden');
-      if (t === 'profile') loadProfileData();
-      if (t === 'notif') loadNotifications();
-    };
+  <header
+    class="bg-black/90 border-b border-rose-900 p-3 sm:p-4 sticky top-0 z-40 backdrop-blur-md">
 
-    // ดึงรายชื่อผู้ใช้ทั้งหมดในระบบมาใช้ตอน @Mention
-    function listenToUsers() {
-      onSnapshot(collection(db, "users"), (snapshot) => {
-        allUsers = [];
-        snapshot.forEach(doc => allUsers.push(doc.data()));
-      });
+    <div class="max-w-2xl mx-auto flex items-center gap-3">
+
+      <button
+        onclick="switchTab('feed')"
+        class="font-pixel text-[10px] sm:text-xs text-rose-600 neon-red whitespace-nowrap">
+        EXE
+      </button>
+
+      <div class="flex-1 flex items-center gap-2 bg-zinc-950 border border-rose-900 rounded-full px-3 py-2">
+
+        <i data-lucide="search" class="w-4 h-4 text-rose-600 shrink-0"></i>
+
+        <input
+          id="search-input"
+          oninput="searchPosts(this.value)"
+          placeholder="Search..."
+          class="bg-transparent text-xs text-rose-200 w-full focus:outline-none">
+      </div>
+
+      <button
+        onclick="logout()"
+        title="Logout"
+        class="text-zinc-600 hover:text-rose-500">
+        <i data-lucide="log-out" class="w-5 h-5"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- =====================================================
+       FEED
+  ====================================================== -->
+
+  <main id="tab-feed"
+    class="max-w-2xl w-full mx-auto p-4 space-y-4">
+
+    <!-- Stories -->
+
+    <div id="stories-container"
+      class="system-card rounded-xl p-3 overflow-x-auto scrollbar">
+
+      <div class="flex gap-4 min-w-max" id="stories-list"></div>
+    </div>
+
+    <!-- Feed -->
+
+    <div class="flex items-center justify-between">
+
+      <div class="font-pixel text-[10px] text-rose-600">
+        GLOBAL FEED
+      </div>
+
+      <button
+        onclick="loadFeed()"
+        class="text-zinc-600 hover:text-rose-500">
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+      </button>
+
+    </div>
+
+    <div id="feed-list" class="space-y-4"></div>
+
+  </main>
+
+  <!-- =====================================================
+       PROFILE
+  ====================================================== -->
+
+  <main id="tab-profile"
+    class="hidden max-w-2xl w-full mx-auto p-4 space-y-5">
+
+    <div class="system-card rounded-xl p-6 border-neon">
+
+      <!-- Note -->
+
+      <button
+        onclick="editNote()"
+        class="w-full text-left bg-rose-950/20 border border-rose-900 rounded-lg px-3 py-2 mb-5">
+
+        <div class="text-[9px] text-rose-700 font-mono">
+          24H NOTE
+        </div>
+
+        <div
+          id="profile-note"
+          class="text-xs text-rose-300 mt-1">
+          No note
+        </div>
+
+      </button>
+
+      <div class="flex flex-col items-center text-center">
+
+        <img
+          id="profile-avatar"
+          src=""
+          alt="Profile avatar"
+          class="w-24 h-24 rounded-full object-cover border-4">
+
+        <h2
+          id="profile-display"
+          class="font-bold text-xl text-rose-400 mt-3">
+        </h2>
+
+        <div
+          id="profile-username"
+          class="text-xs text-zinc-600 font-mono">
+        </div>
+
+        <div class="flex gap-8 mt-5 text-xs">
+
+          <div>
+            <div id="profile-post-count"
+              class="font-bold text-rose-300">
+              0
+            </div>
+            <div class="text-zinc-600">POSTS</div>
+          </div>
+
+          <div>
+            <div id="profile-followers"
+              class="font-bold text-rose-300">
+              0
+            </div>
+            <div class="text-zinc-600">FOLLOWERS</div>
+          </div>
+
+          <div>
+            <div id="profile-following"
+              class="font-bold text-rose-300">
+              0
+            </div>
+            <div class="text-zinc-600">FOLLOWING</div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="border-t border-rose-950 mt-5 pt-4 flex items-center justify-between">
+
+        <span class="text-xs text-zinc-500">
+          PRIVATE PROFILE
+        </span>
+
+        <input
+          type="checkbox"
+          id="private-toggle"
+          onchange="setPrivateProfile(this.checked)"
+          class="accent-rose-600 w-4 h-4 cursor-pointer">
+
+      </div>
+
+    </div>
+
+    <div class="font-pixel text-[10px] text-rose-600">
+      MY POSTS
+    </div>
+
+    <div id="profile-posts"
+      class="space-y-4">
+    </div>
+
+  </main>
+
+  <!-- =====================================================
+       NOTIFICATIONS
+  ====================================================== -->
+
+  <main id="tab-notif"
+    class="hidden max-w-2xl w-full mx-auto p-4 space-y-4">
+
+    <div class="flex justify-between items-center">
+
+      <div class="font-pixel text-[10px] text-rose-600">
+        NOTIFICATIONS
+      </div>
+
+      <button
+        onclick="markNotificationsRead()"
+        class="text-[10px] text-zinc-600 hover:text-rose-400">
+        MARK READ
+      </button>
+
+    </div>
+
+    <div id="notification-list"
+      class="space-y-2">
+    </div>
+
+  </main>
+
+  <!-- =====================================================
+       SETTINGS
+  ====================================================== -->
+
+  <main id="tab-settings"
+    class="hidden max-w-2xl w-full mx-auto p-4 space-y-4">
+
+    <div class="font-pixel text-[10px] text-rose-600">
+      SYSTEM SETTINGS
+    </div>
+
+    <div class="system-card rounded-xl p-5 space-y-4">
+
+      <div>
+        <div class="text-xs text-rose-400">
+          ACCOUNT
+        </div>
+
+        <div
+          id="settings-email"
+          class="text-xs text-zinc-500 mt-1">
+        </div>
+      </div>
+
+      <button
+        onclick="logout()"
+        class="w-full py-3 border border-rose-900 text-rose-500 rounded hover:bg-rose-950/30">
+        LOG OUT
+      </button>
+
+    </div>
+
+  </main>
+
+  <!-- =====================================================
+       NAVIGATION
+  ====================================================== -->
+
+  <nav
+    class="fixed bottom-0 left-0 w-full bg-black/95 border-t border-rose-900 p-3 flex justify-center z-40 backdrop-blur-md">
+
+    <div class="max-w-2xl w-full flex justify-around items-center">
+
+      <button
+        onclick="switchTab('feed')"
+        class="nav-btn text-rose-500">
+        <i data-lucide="home"></i>
+      </button>
+
+      <button
+        onclick="openPostModal('post')"
+        class="bg-rose-600 text-black rounded-full p-3 border-neon hover:bg-rose-500">
+        <i data-lucide="plus"></i>
+      </button>
+
+      <button
+        onclick="switchTab('notif')"
+        class="relative nav-btn text-rose-500">
+
+        <i data-lucide="bell"></i>
+
+        <span
+          id="notification-badge"
+          class="hidden absolute -top-1 -right-2 bg-rose-600 text-black font-bold text-[9px] w-4 h-4 rounded-full items-center justify-center">
+          0
+        </span>
+
+      </button>
+
+      <button
+        onclick="switchTab('profile')"
+        class="nav-btn text-rose-500">
+        <i data-lucide="user"></i>
+      </button>
+
+      <button
+        onclick="switchTab('settings')"
+        class="nav-btn text-rose-500">
+        <i data-lucide="settings"></i>
+      </button>
+
+    </div>
+  </nav>
+
+</section>
+
+<!-- =========================================================
+     POST MODAL
+========================================================= -->
+
+<div
+  id="post-modal"
+  class="hidden fixed inset-0 modal-backdrop z-50 items-center justify-center p-4">
+
+  <div class="system-card w-full max-w-lg rounded-xl p-5 border-neon">
+
+    <div class="flex justify-between items-center border-b border-rose-950 pb-3">
+
+      <div class="flex gap-5">
+
+        <button
+          id="post-type-btn"
+          onclick="setPostType('post')"
+          class="font-pixel text-[9px] text-rose-500 underline">
+          POST
+        </button>
+
+        <button
+          id="story-type-btn"
+          onclick="setPostType('story')"
+          class="font-pixel text-[9px] text-zinc-600">
+          STORY
+        </button>
+
+      </div>
+
+      <button
+        onclick="closePostModal()"
+        class="text-zinc-500 hover:text-rose-500">
+        <i data-lucide="x"></i>
+      </button>
+
+    </div>
+
+    <div class="relative mt-4">
+
+      <textarea
+        id="post-text"
+        maxlength="2000"
+        oninput="handleMentionInput(this)"
+        placeholder="What's happening? @username #tag"
+        class="input-exe h-28 resize-none"></textarea>
+
+      <div
+        id="mention-dropdown"
+        class="hidden absolute left-0 bottom-full mb-2 w-full bg-zinc-900 border border-rose-900 rounded-lg max-h-40 overflow-y-auto z-50 scrollbar">
+      </div>
+
+      <div
+        id="post-character-count"
+        class="text-[9px] text-zinc-700 text-right mt-1">
+        0 / 2000
+      </div>
+
+    </div>
+
+    <!-- Media -->
+
+    <div class="mt-3">
+
+      <input
+        type="file"
+        id="post-media-input"
+        accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+        class="hidden"
+        onchange="previewPostMedia(event)">
+
+      <button
+        onclick="document.getElementById('post-media-input').click()"
+        class="w-full bg-zinc-900 hover:bg-zinc-800 text-rose-400 border border-rose-900 text-xs px-3 py-3 rounded flex justify-center items-center gap-2">
+        <i data-lucide="paperclip" class="w-4 h-4"></i>
+        ATTACH IMAGE / VIDEO
+      </button>
+
+      <div
+        id="media-preview"
+        class="hidden mt-3 rounded-lg overflow-hidden border border-rose-900">
+      </div>
+
+    </div>
+
+    <button
+      onclick="publishPost()"
+      id="publish-btn"
+      class="w-full mt-4 bg-rose-600 hover:bg-rose-700 text-black font-bold py-3 rounded btn-exe">
+      PUBLISH
+    </button>
+
+  </div>
+</div>
+
+<!-- =========================================================
+     STORY VIEWER
+========================================================= -->
+
+<div
+  id="story-viewer"
+  class="hidden fixed inset-0 bg-black/95 z-[60] items-center justify-center p-4">
+
+  <button
+    onclick="closeStoryViewer()"
+    class="absolute top-5 right-5 text-zinc-400 hover:text-rose-500 z-10">
+    <i data-lucide="x" class="w-7 h-7"></i>
+  </button>
+
+  <div
+    id="story-content"
+    class="max-w-lg w-full max-h-[90vh]">
+  </div>
+
+</div>
+
+<!-- =========================================================
+     FIREBASE + APPLICATION
+========================================================= -->
+
+<script type="module">
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  sendPasswordResetEmail,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  orderBy,
+  limit,
+  where,
+  onSnapshot,
+  serverTimestamp,
+  increment
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+
+/* =========================================================
+   FIREBASE CONFIG
+========================================================= */
+
+const firebaseConfig = {
+
+  apiKey: "PUT_YOUR_FIREBASE_API_KEY_HERE",
+
+  authDomain: "exe-social.firebaseapp.com",
+
+  projectId: "exe-social",
+
+  storageBucket: "exe-social.firebasestorage.app",
+
+  messagingSenderId: "749293579369",
+
+  appId: "PUT_YOUR_FIREBASE_APP_ID_HERE",
+
+  measurementId: "G-0KVC0VY4M5"
+
+};
+
+
+/* =========================================================
+   FIREBASE INIT
+========================================================= */
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+const storage = getStorage(app);
+
+
+/* =========================================================
+   GLOBAL STATE
+========================================================= */
+
+let currentUser = null;
+
+let currentProfile = null;
+
+let allUsers = [];
+
+let allPosts = [];
+
+let allNotifications = [];
+
+let uploadedAvatarFile = null;
+
+let uploadedMediaFile = null;
+
+let currentMediaType = "";
+
+let currentPostType = "post";
+
+let unsubscribeFeed = null;
+
+let unsubscribeNotifications = null;
+
+let unsubscribeUsers = null;
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function toast(message, type = "normal") {
+
+  const container = document.getElementById("toast-container");
+
+  const el = document.createElement("div");
+
+  el.className = "toast";
+
+  if (type === "error") {
+    el.style.borderLeftColor = "#fb7185";
+  }
+
+  if (type === "success") {
+    el.style.borderLeftColor = "#86efac";
+  }
+
+  el.textContent = message;
+
+  container.appendChild(el);
+
+  setTimeout(() => {
+    el.remove();
+  }, 3500);
+}
+
+
+function escapeHtml(str = "") {
+
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+
+function formatDate(timestamp) {
+
+  if (!timestamp) {
+    return "JUST NOW";
+  }
+
+  try {
+
+    const date = timestamp.toDate
+      ? timestamp.toDate()
+      : new Date(timestamp);
+
+    return date.toLocaleString();
+
+  } catch {
+
+    return "UNKNOWN TIME";
+  }
+}
+
+
+function getDefaultAvatar() {
+
+  return "https://placehold.co/200/000000/e11d48?text=USER";
+}
+
+
+/* =========================================================
+   VIEW SYSTEM
+========================================================= */
+
+window.showView = function(id) {
+
+  document.querySelectorAll("body > section").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  const target = document.getElementById(id);
+
+  if (target) {
+    target.classList.remove("hidden");
+  }
+};
+
+
+window.switchTab = function(tab) {
+
+  [
+    "feed",
+    "profile",
+    "notif",
+    "settings"
+  ].forEach(name => {
+
+    const el = document.getElementById(`tab-${name}`);
+
+    if (el) {
+      el.classList.add("hidden");
     }
 
-    // จัดการพิมพ์ @Mention
-    window.handleMentionInput = function(textarea) {
-      const val = textarea.value;
-      const cursor = textarea.selectionStart;
-      const textBeforeCursor = val.substring(0, cursor);
-      const match = textBeforeCursor.match(/@(\w*)$/);
-      const dropdown = document.getElementById('mention-dropdown');
+  });
 
-      if (match) {
-        const queryText = match[1].toLowerCase();
-        const filtered = allUsers.filter(u => u.username.toLowerCase().includes(queryText));
-        
-        if (filtered.length > 0) {
-          dropdown.innerHTML = filtered.map(u => `
-            <div onclick="selectMention('${u.username}')" class="p-2 hover:bg-rose-950 flex items-center gap-2 cursor-pointer border-b border-rose-950/50">
-              <img src="${u.avatar}" class="w-6 h-6 rounded-full border border-rose-600 object-cover">
-              <span class="text-xs text-rose-300 font-bold">${escapeHtml(u.display)}</span>
-              <span class="text-[10px] text-zinc-500">@${escapeHtml(u.username)}</span>
-            </div>
-          `).join('');
-          dropdown.classList.remove('hidden');
-        } else {
-          dropdown.classList.add('hidden');
-        }
-      } else {
-        dropdown.classList.add('hidden');
-      }
-    };
+  const selected = document.getElementById(`tab-${tab}`);
 
-    window.selectMention = function(username) {
-      const textarea = document.getElementById('post-text');
-      const val = textarea.value;
-      const cursor = textarea.selectionStart;
-      const textBeforeCursor = val.substring(0, cursor);
-      const textAfterCursor = val.substring(cursor);
-      
-      const newTextBefore = textBeforeCursor.replace(/@\w*$/, `@${username} `);
-      textarea.value = newTextBefore + textAfterCursor;
-      document.getElementById('mention-dropdown').classList.add('hidden');
-      textarea.focus();
-    };
+  if (selected) {
+    selected.classList.remove("hidden");
+  }
 
-    // ค้นหาข้อความ / ยูสเซอร์ / แท็ก Realtime
-    window.filterPosts = function(keyword) {
-      const kw = keyword.toLowerCase().trim();
-      const filtered = allPostsCache.filter(p => 
-        p.text.toLowerCase().includes(kw) || 
-        p.username.toLowerCase().includes(kw) || 
-        p.display.toLowerCase().includes(kw)
+  if (tab === "profile") {
+    renderProfile();
+  }
+
+  if (tab === "notif") {
+    renderNotifications();
+  }
+
+  if (tab === "feed") {
+    renderFeed(allPosts);
+  }
+
+  lucide.createIcons();
+};
+
+
+/* =========================================================
+   AVATAR
+========================================================= */
+
+window.previewAvatar = function(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+
+    toast("ไฟล์ Avatar ต้องเป็นรูปภาพ", "error");
+
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+
+    toast("Avatar ต้องไม่เกิน 2MB", "error");
+
+    event.target.value = "";
+
+    return;
+  }
+
+  uploadedAvatarFile = file;
+
+  const reader = new FileReader();
+
+  reader.onload = e => {
+
+    document.getElementById("avatar-preview").src = e.target.result;
+
+  };
+
+  reader.readAsDataURL(file);
+};
+
+
+window.changeBorderColor = function(value) {
+
+  if (/^#[0-9A-Fa-f]{6}$/.test(value)) {
+
+    document.getElementById("avatar-container")
+      .style.borderColor = value;
+
+    document.getElementById("color-picker")
+      .value = value;
+  }
+};
+
+
+window.syncColor = function(value) {
+
+  document.getElementById("signup-hex").value = value;
+
+  document.getElementById("avatar-container")
+    .style.borderColor = value;
+};
+
+
+/* =========================================================
+   SIGN UP
+========================================================= */
+
+window.signUp = async function(event) {
+
+  event.preventDefault();
+
+  const display =
+    document.getElementById("signup-display")
+      .value.trim();
+
+  const username =
+    document.getElementById("signup-user")
+      .value.trim().toLowerCase();
+
+  const email =
+    document.getElementById("signup-email")
+      .value.trim();
+
+  const password =
+    document.getElementById("signup-pass")
+      .value;
+
+  const borderColor =
+    document.getElementById("signup-hex")
+      .value;
+
+
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+
+    toast(
+      "Username ต้องเป็น a-z, 0-9 หรือ _ และมี 3-20 ตัว",
+      "error"
+    );
+
+    return;
+  }
+
+
+  try {
+
+    showView("view-loading");
+
+
+    const usernameRef =
+      doc(db, "users", username);
+
+    const usernameSnap =
+      await getDoc(usernameRef);
+
+
+    if (usernameSnap.exists()) {
+
+      showView("view-signup");
+
+      toast("Username นี้ถูกใช้แล้ว", "error");
+
+      return;
+    }
+
+
+    const credential =
+      await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
       );
-      renderFeed(filtered);
-    };
 
-    // ระบบแจ้งเตือน (Notifications)
-    function loadNotifications() {
-      if(!currentUser) return;
-      const notifContainer = document.getElementById('notif-list');
-      const userMentions = allPostsCache.filter(p => p.text.includes(`@${currentUser.username}`));
 
-      document.getElementById('notif-badge').classList.add('hidden');
+    let avatarUrl = getDefaultAvatar();
 
-      if (userMentions.length === 0) {
-        notifContainer.innerHTML = `<div class="text-xs text-zinc-500 text-center py-8">No notifications yet.</div>`;
-        return;
-      }
 
-      notifContainer.innerHTML = userMentions.map(p => `
-        <div class="bg-zinc-950 border border-rose-900/60 rounded-lg p-3 text-xs space-y-1">
-          <div class="flex items-center gap-2">
-            <img src="${p.avatar}" class="w-5 h-5 rounded-full object-cover border border-rose-600">
-            <span class="font-bold text-rose-400">${escapeHtml(p.display)}</span>
-            <span class="text-zinc-500">mentioned you in a post:</span>
-          </div>
-          <p class="text-zinc-300 pl-7 font-mono text-[11px]">"${escapeHtml(p.text)}"</p>
-        </div>
-      `).join('');
+    if (uploadedAvatarFile) {
+
+      const avatarRef =
+        ref(
+          storage,
+          `avatars/${credential.user.uid}/${Date.now()}_${uploadedAvatarFile.name}`
+        );
+
+      await uploadBytes(
+        avatarRef,
+        uploadedAvatarFile
+      );
+
+      avatarUrl =
+        await getDownloadURL(avatarRef);
     }
 
-    window.handleFileSelect = function(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-          uploadedAvatarBase64 = evt.target.result;
-          document.getElementById('avatar-preview').src = uploadedAvatarBase64;
-        };
-        reader.readAsDataURL(file);
-      }
+
+    const profile = {
+
+      uid: credential.user.uid,
+
+      display,
+
+      username,
+
+      email,
+
+      avatar: avatarUrl,
+
+      borderColor:
+        /^#[0-9A-Fa-f]{6}$/.test(borderColor)
+          ? borderColor
+          : "#e11d48",
+
+      bio: "",
+
+      isPrivate: false,
+
+      followersCount: 0,
+
+      followingCount: 0,
+
+      note: "",
+
+      noteExpiresAt: null,
+
+      createdAt: serverTimestamp()
     };
 
-    window.updateBorderColor = function(hex) {
-      if(/^#[0-9A-F]{6}$/i.test(hex)) {
-        document.getElementById('avatar-container').style.borderColor = hex;
-        document.getElementById('hex-picker').value = hex;
-      }
-    };
 
-    window.syncHexInput = function(color) {
-      document.getElementById('signup-hex').value = color;
-      document.getElementById('avatar-container').style.borderColor = color;
-    };
+    await setDoc(
+      usernameRef,
+      profile
+    );
 
-    window.handlePostMediaSelect = function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
 
-      const isVideo = file.type.startsWith('video');
-      if (isVideo && file.size > (1 * 1024 * 1024)) {
-        alert(`❌ วิดีโอขนาดใหญ่เกินไป! (${(file.size / (1024 * 1024)).toFixed(2)} MB)\nระบบจำกัดไม่เกิน 1MB`);
-        e.target.value = ""; 
-        return;
-      }
+    currentUser = credential.user;
 
-      mediaType = isVideo ? 'video' : 'image';
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        uploadedMediaBase64 = evt.target.result;
-        const container = document.getElementById('media-preview-container');
-        container.classList.remove('hidden');
-        container.innerHTML = mediaType === 'video' 
-          ? `<video src="${uploadedMediaBase64}" controls class="max-h-40 w-full"></video>`
-          : `<img src="${uploadedMediaBase64}" class="max-h-40 w-full object-cover">`;
-      };
-      reader.readAsDataURL(file);
-    };
+    currentProfile = profile;
 
-    window.setPostType = function(type) {
-      currentPostType = type;
-      document.getElementById('type-post-btn').className = type === 'post' ? "font-pixel text-xs text-rose-500 underline" : "font-pixel text-xs text-zinc-500";
-      document.getElementById('type-story-btn').className = type === 'story' ? "font-pixel text-xs text-rose-500 underline" : "font-pixel text-xs text-zinc-500";
-    };
+    toast(
+      "สร้างบัญชีสำเร็จ",
+      "success"
+    );
 
-    window.handleSignUp = async function() {
-      const display = document.getElementById('signup-display').value.trim();
-      const username = document.getElementById('signup-user').value.trim();
-      const borderColor = document.getElementById('signup-hex').value;
-      const avatar = uploadedAvatarBase64 || 'https://via.placeholder.com/150/000000/e11d48?text=USER';
 
-      if(!display || !username) return alert('กรอกข้อมูลให้ครบถ้วน!');
+    await bootApplication();
 
-      currentUser = { display, username, avatar, borderColor, isPrivate: false };
 
-      // บันทึกยูสเซอร์ลง Database เพื่อให้ระบบ Mention ดึงไปใช้ได้
-      await setDoc(doc(db, "users", username), currentUser);
+  } catch (error) {
 
-      switchView('view-loading');
-      setTimeout(() => { switchView('view-main'); initApp(); }, 1500);
-    };
+    console.error(error);
 
-    window.handleSignIn = function() {
-      const username = document.getElementById('signin-user').value.trim();
-      if(!username) return alert('กรอก Username!');
-      currentUser = { display: username, username: username, avatar: 'https://via.placeholder.com/150/000000/e11d48?text=USER', borderColor: '#e11d48', isPrivate: false };
-      switchView('view-main');
-      initApp();
-    };
+    showView("view-signup");
 
-    function initApp() {
-      listenToUsers();
-      listenToFeed();
-      lucide.createIcons();
+    toast(
+      firebaseError(error),
+      "error"
+    );
+  }
+};
+
+
+/* =========================================================
+   SIGN IN
+========================================================= */
+
+window.signIn = async function(event) {
+
+  event.preventDefault();
+
+  const email =
+    document.getElementById("signin-email")
+      .value.trim();
+
+  const password =
+    document.getElementById("signin-pass")
+      .value;
+
+
+  try {
+
+    showView("view-loading");
+
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    showView("view-signin");
+
+    toast(
+      firebaseError(error),
+      "error"
+    );
+  }
+};
+
+
+/* =========================================================
+   PASSWORD RESET
+========================================================= */
+
+window.resetPassword = async function() {
+
+  const email =
+    document.getElementById("signin-email")
+      .value.trim();
+
+
+  if (!email) {
+
+    toast(
+      "ใส่ Email ก่อน",
+      "error"
+    );
+
+    return;
+  }
+
+
+  try {
+
+    await sendPasswordResetEmail(
+      auth,
+      email
+    );
+
+    toast(
+      "ส่งลิงก์รีเซ็ตรหัสผ่านแล้ว",
+      "success"
+    );
+
+  } catch (error) {
+
+    toast(
+      firebaseError(error),
+      "error"
+    );
+  }
+};
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+window.logout = async function() {
+
+  try {
+
+    if (unsubscribeFeed) {
+      unsubscribeFeed();
+      unsubscribeFeed = null;
     }
 
-    function loadProfileData() {
-      if(!currentUser) return;
-      document.getElementById('prof-avatar').src = currentUser.avatar;
-      document.getElementById('prof-avatar').style.borderColor = currentUser.borderColor;
-      document.getElementById('prof-display').innerText = currentUser.display;
-      document.getElementById('prof-user').innerText = "@" + currentUser.username;
-      
-      const myPosts = allPostsCache.filter(p => p.username === currentUser.username);
-      const myFeedContainer = document.getElementById('profile-posts-feed');
-      myFeedContainer.innerHTML = myPosts.length ? "" : `<div class="text-xs text-zinc-600 text-center py-4">No posts created yet.</div>`;
-      
-      myPosts.forEach(data => {
-        const card = createPostCard(data);
-        myFeedContainer.appendChild(card);
-      });
+    if (unsubscribeNotifications) {
+      unsubscribeNotifications();
+      unsubscribeNotifications = null;
     }
 
-    window.addProfileNote = function() {
-      const note = prompt("ข้อความ Note (24 ชม.):");
-      if(note) document.getElementById('profile-note-text').innerText = note;
-    };
-
-    window.togglePrivateProfile = function(val) {
-      if(currentUser) currentUser.isPrivate = val;
-      alert("ตั้งค่าโปรไฟล์ส่วนตัว: " + (val ? "เปิด" : "ปิด"));
-    };
-
-    function listenToFeed() {
-      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
-      onSnapshot(q, (snapshot) => {
-        allPostsCache = [];
-        snapshot.forEach(doc => allPostsCache.push(doc.data()));
-        renderFeed(allPostsCache);
-
-        // เช็คการแจ้งเตือน
-        if(currentUser) {
-          const mentions = allPostsCache.filter(p => p.text.includes(`@${currentUser.username}`));
-          if(mentions.length > 0) {
-            const badge = document.getElementById('notif-badge');
-            badge.innerText = mentions.length;
-            badge.classList.remove('hidden');
-          }
-        }
-      });
+    if (unsubscribeUsers) {
+      unsubscribeUsers();
+      unsubscribeUsers = null;
     }
 
-    function renderFeed(posts) {
-      const container = document.getElementById('tab-feed');
-      container.innerHTML = "";
-      posts.forEach(data => {
-        const card = createPostCard(data);
-        container.appendChild(card);
-      });
-    }
+    await signOut(auth);
 
-    function createPostCard(data) {
-      const card = document.createElement('div');
-      card.className = "bg-zinc-950 border border-rose-950 rounded-xl p-4 space-y-2 border-neon";
-      
-      let mediaHTML = "";
-      if(data.media) {
-        mediaHTML = data.mediaType === 'video' 
-          ? `<video src="${data.media}" controls class="w-full rounded-lg border border-rose-900 mt-2 max-h-60"></video>`
-          : `<img src="${data.media}" class="w-full rounded-lg border border-rose-900 mt-2 max-h-60 object-cover">`;
-      }
+    currentUser = null;
 
-      // Format Text เพื่อแสดงผล @mention เป็นสีชมพูเรืองแสง
-      let formattedText = escapeHtml(data.text).replace(/@(\w+)/g, '<span class="text-rose-400 font-bold hover:underline cursor-pointer">@$1</span>');
+    currentProfile = null;
 
-      card.innerHTML = `
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <img src="${data.avatar}" class="w-9 h-9 rounded-full border-2 object-cover" style="border-color: ${data.borderColor || '#e11d48'}">
-            <div>
-              <div class="text-sm font-bold text-rose-400">${escapeHtml(data.display)}</div>
-              <div class="text-[10px] text-zinc-600">@${escapeHtml(data.username)}</div>
-            </div>
-          </div>
-          ${data.postType === 'story' ? '<span class="text-[9px] bg-rose-950 border border-rose-600 text-rose-400 px-2 py-0.5 rounded font-pixel">STORY</span>' : ''}
-        </div>
-        <p class="text-sm text-rose-100 leading-relaxed">${formattedText}</p>
-        ${mediaHTML}
-      `;
-      return card;
-    }
+    allPosts = [];
 
-    window.openPostModal = () => document.getElementById('modal-post').classList.remove('hidden');
-    window.closePostModal = () => {
-      document.getElementById('modal-post').classList.add('hidden');
-      uploadedMediaBase64 = "";
-      document.getElementById('post-file-input').value = "";
-      document.getElementById('media-preview-container').classList.add('hidden');
-      document.getElementById('mention-dropdown').classList.add('hidden');
-    };
+    allUsers = [];
 
-    window.submitPost = async function() {
-      const text = document.getElementById('post-text').value;
-      if(!text && !uploadedMediaBase64) return alert("กรุณาใส่ข้อความหรือแนบไฟล์");
+    showView("view-landing");
 
-      await addDoc(collection(db, "posts"), {
-        display: currentUser.display,
-        username: currentUser.username,
-        avatar: currentUser.avatar,
-        borderColor: currentUser.borderColor,
-        text: text,
-        media: uploadedMediaBase64,
-        mediaType: mediaType,
-        postType: currentPostType,
-        createdAt: serverTimestamp()
-      });
+    toast(
+      "Disconnected",
+      "success"
+    );
 
-      document.getElementById('post-text').value = '';
-      closePostModal();
-    };
+  } catch (error) {
 
-    function escapeHtml(str) {
-      return str ? str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : '';
-    }
+    toast(
+      firebaseError(error),
+      "error"
+    );
+  }
+};
 
-    // Background Matrix Effect
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const chars = "1010101EXE_HACK_01";
-    const drops = Array(Math.floor(canvas.width / 20)).fill(1);
 
-    function drawCanvas() {
-      ctx.fillStyle = "rgba(5, 5, 5, 0.05)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#e11d48";
-      ctx.font = "12px monospace";
-      drops.forEach((y, i) => {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillText(text, i * 20, y * 20);
-        if (y * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
-      });
-    }
-    setInterval(drawCanvas, 50);
+/* =========================================================
+   AUTH STATE
+========================================================= */
+
+onAuthStateChanged(auth, async user => {
+
+  if (!user) {
+
+    currentUser = null;
+
+    return;
+  }
+
+  try {
+
+    currentUser = user;
+
+    await bootApplication();
+
+  } catch (error) {
+
+    console.error(error);
+
+    toast(
+      "โหลดบัญชีไม่สำเร็จ",
+      "error"
+    );
+  }
+});
+
+
+/* =========================================================
+   BOOT
+========================================================= */
+
+async function bootApplication() {
+
+  showView("view-loading");
+
+  try {
+
+    await loadCurrentProfile();
+
+    startUsersListener();
+
+    startFeedListener();
+
+    startNotificationListener();
+
+    document.getElementById("settings-email")
+      .textContent = currentUser.email || "";
+
+    showView("view-main");
+
+    switchTab("feed");
 
     lucide.createIcons();
-  </script>
+
+  } catch (error) {
+
+    console.error(error);
+
+    toast(
+      "System initialization failed",
+      "error"
+    );
+  }
+}
+
+
+/* =========================================================
+   LOAD CURRENT PROFILE
+========================================================= */
+
+async function loadCurrentProfile() {
+
+  const usersSnap =
+    await getDocs(
+      query(
+        collection(db, "users"),
+        where("uid", "==", currentUser.uid),
+        limit(1)
+      )
+    );
+
+
+  if (usersSnap.empty) {
+
+    throw new Error(
+      "ไม่พบ Profile ของบัญชีนี้"
+    );
+  }
+
+
+  currentProfile =
+    usersSnap.docs[0].data();
+}
+
+
+/* =========================================================
+   USERS LISTENER
+========================================================= */
+
+function startUsersListener() {
+
+  if (unsubscribeUsers) {
+    unsubscribeUsers();
+  }
+
+  unsubscribeUsers =
+    onSnapshot(
+      collection(db, "users"),
+      snapshot => {
+
+        allUsers = [];
+
+        snapshot.forEach(docSnap => {
+
+          allUsers.push(
+            docSnap.data()
+          );
+
+        });
+      }
+    );
+}
+
+
+/* =========================================================
+   FEED LISTENER
+========================================================= */
+
+function startFeedListener() {
+
+  if (unsubscribeFeed) {
+    unsubscribeFeed();
+  }
+
+
+  const q =
+    query(
+      collection(db, "posts"),
+      orderBy("createdAt", "desc"),
+      limit(100)
+    );
+
+
+  unsubscribeFeed =
+    onSnapshot(
+      q,
+      snapshot => {
+
+        allPosts = [];
+
+        snapshot.forEach(docSnap => {
+
+          const data = docSnap.data();
+
+          data.id = docSnap.id;
+
+          allPosts.push(data);
+
+        });
+
+
+        cleanupExpiredStories();
+
+        renderFeed(allPosts);
+
+        renderProfile();
+
+        renderStories();
+      },
+
+      error => {
+
+        console.error(error);
+
+        toast(
+          "ไม่สามารถโหลด Feed ได้",
+          "error"
+        );
+      }
+    );
+}
+
+
+/* =========================================================
+   RENDER FEED
+========================================================= */
+
+function renderFeed(posts) {
+
+  const container =
+    document.getElementById("feed-list");
+
+  if (!container) return;
+
+
+  const visiblePosts =
+    posts.filter(post => {
+
+      if (
+        post.postType === "story" &&
+        post.expiresAt
+      ) {
+
+        const expires =
+          post.expiresAt.toDate
+            ? post.expiresAt.toDate().getTime()
+            : new Date(post.expiresAt).getTime();
+
+        if (Date.now() >= expires) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+
+
+  if (!visiblePosts.length) {
+
+    container.innerHTML = `
+      <div class="system-card rounded-xl p-10 text-center">
+        <div class="font-pixel text-[9px] text-zinc-700">
+          NO DATA
+        </div>
+        <div class="text-xs text-zinc-600 mt-3">
+          No posts found.
+        </div>
+      </div>
+    `;
+
+    return;
+  }
+
+
+  container.innerHTML = "";
+
+  visiblePosts.forEach(post => {
+
+    container.appendChild(
+      createPostCard(post)
+    );
+
+  });
+
+
+  lucide.createIcons();
+}
+
+
+/* =========================================================
+   CREATE POST CARD
+========================================================= */
+
+function createPostCard(post) {
+
+  const card =
+    document.createElement("article");
+
+  card.className =
+    "post-card system-card rounded-xl p-4 space-y-3";
+
+
+  const liked =
+    Array.isArray(post.likes) &&
+    currentUser &&
+    post.likes.includes(currentUser.uid);
+
+
+  const likesCount =
+    Array.isArray(post.likes)
+      ? post.likes.length
+      : post.likesCount || 0;
+
+
+  const formattedText =
+    escapeHtml(post.text || "")
+      .replace(
+        /@([a-zA-Z0-9_]+)/g,
+        '<span class="text-rose-400 font-bold">@$1</span>'
+      )
+      .replace(
+        /#([a-zA-Z0-9_]+)/g,
+        '<span class="text-pink-500 font-bold">#$1</span>'
+      );
+
+
+  let media = "";
+
+
+  if (post.mediaUrl) {
+
+    if (post.mediaType === "video") {
+
+      media = `
+        <video
+          src="${escapeHtml(post.mediaUrl)}"
+          controls
+          preload="metadata"
+          class="w-full rounded-lg border border-rose-950 max-h-[500px] bg-black">
+        </video>
+      `;
+
+    } else {
+
+      media = `
+        <img
+          src="${escapeHtml(post.mediaUrl)}"
+          alt="Post media"
+          loading="lazy"
+          class="w-full rounded-lg border border-rose-950 max-h-[500px] object-cover">
+      `;
+    }
+  }
+
+
+  const isOwner =
+    currentUser &&
+    post.uid === currentUser.uid;
+
+
+  card.innerHTML = `
+
+    <div class="flex justify-between items-start">
+
+      <div class="flex items-center gap-3">
+
+        <img
+          src="${escapeHtml(post.avatar || getDefaultAvatar())}"
+          alt="Avatar"
+          class="w-10 h-10 rounded-full border-2 object-cover"
+          style="border-color:${escapeHtml(post.borderColor || "#e11d48")}">
+
+        <div>
+
+          <div class="font-bold text-sm text-rose-400">
+            ${escapeHtml(post.display || "Unknown")}
+          </div>
+
+          <div class="text-[10px] text-zinc-600 font-mono">
+            @${escapeHtml(post.username || "unknown")}
+          </div>
+
+          <div class="text-[9px] text-zinc-700 mt-0.5">
+            ${formatDate(post.createdAt)}
+          </div>
+
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+
+        ${
+          post.postType === "story"
+            ? `
+              <span class="text-[8px] bg-rose-950 border border-rose-700 text-rose-400 px-2 py-1 rounded font-pixel">
+                STORY
+              </span>
+            `
+            : ""
+        }
+
+        ${
+          isOwner
+            ? `
+              <button
+                onclick="deletePost('${post.id}')"
+                class="text-zinc-700 hover:text-rose-500"
+                title="Delete">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            `
+            : ""
+        }
+
+      </div>
+
+    </div>
+
+    ${
+      post.text
+        ? `
+          <p class="text-sm text-rose-100 leading-relaxed whitespace-pre-wrap break-words">
+            ${formattedText}
+          </p>
+        `
+        : ""
+    }
+
+    ${media}
+
+    <div class="flex items-center gap-5 pt-2 border-t border-rose-950/60">
+
+      <button
+        onclick="toggleLike('${post.id}')"
+        class="${liked ? "text-rose-500" : "text-zinc-600"} hover:text-rose-400 flex items-center gap-1.5">
+
+        <i
+          data-lucide="heart"
+          class="w-4 h-4 ${liked ? "fill-current" : ""}">
+        </i>
+
+        <span class="text-xs">
+          ${likesCount}
+        </span>
+
+      </button>
+
+      <button
+        onclick="openComments('${post.id}')"
+        class="text-zinc-600 hover:text-rose-400 flex items-center gap-1.5">
+
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+
+        <span class="text-xs">
+          ${post.commentsCount || 0}
+        </span>
+
+      </button>
+
+      <button
+        onclick="sharePost('${post.id}')"
+        class="text-zinc-600 hover:text-rose-400">
+
+        <i data-lucide="share-2" class="w-4 h-4"></i>
+
+      </button>
+
+    </div>
+
+  `;
+
+
+  return card;
+}
+
+
+/* =========================================================
+   CREATE POST
+========================================================= */
+
+window.openPostModal = function(type = "post") {
+
+  currentPostType = type;
+
+  setPostType(type);
+
+  document.getElementById("post-modal")
+    .classList.remove("hidden");
+
+  document.getElementById("post-modal")
+    .classList.add("flex");
+};
+
+
+window.closePostModal = function() {
+
+  document.getElementById("post-modal")
+    .classList.add("hidden");
+
+  document.getElementById("post-modal")
+    .classList.remove("flex");
+
+  document.getElementById("post-text").value = "";
+
+  document.getElementById("post-media-input").value = "";
+
+  document.getElementById("media-preview").innerHTML = "";
+
+  document.getElementById("media-preview")
+    .classList.add("hidden");
+
+  document.getElementById("mention-dropdown")
+    .classList.add("hidden");
+
+  uploadedMediaFile = null;
+
+  currentMediaType = "";
+
+  document.getElementById("post-character-count")
+    .textContent = "0 / 2000";
+};
+
+
+window.setPostType = function(type) {
+
+  currentPostType = type;
+
+  const postBtn =
+    document.getElementById("post-type-btn");
+
+  const storyBtn =
+    document.getElementById("story-type-btn");
+
+
+  if (type === "post") {
+
+    postBtn.className =
+      "font-pixel text-[9px] text-rose-500 underline";
+
+    storyBtn.className =
+      "font-pixel text-[9px] text-zinc-600";
+
+  } else {
+
+    postBtn.className =
+      "font-pixel text-[9px] text-zinc-600";
+
+    storyBtn.className =
+      "font-pixel text-[9px] text-rose-500 underline";
+  }
+};
+
+
+/* =========================================================
+   POST MEDIA PREVIEW
+========================================================= */
+
+window.previewPostMedia = function(event) {
+
+  const file =
+    event.target.files[0];
+
+  if (!file) return;
+
+
+  const maxSize =
+    10 * 1024 * 1024;
+
+
+  if (file.size > maxSize) {
+
+    toast(
+      "ไฟล์ต้องไม่เกิน 10MB",
+      "error"
+    );
+
+    event.target.value = "";
+
+    return;
+  }
+
+
+  const isVideo =
+    file.type.startsWith("video/");
+
+  const isImage =
+    file.type.startsWith("image/");
+
+
+  if (!isVideo && !isImage) {
+
+    toast(
+      "รองรับเฉพาะรูปและวิดีโอ",
+      "error"
+    );
+
+    return;
+  }
+
+
+  uploadedMediaFile = file;
+
+  currentMediaType =
+    isVideo ? "video" : "image";
+
+
+  const preview =
+    document.getElementById("media-preview");
+
+
+  const url =
+    URL.createObjectURL(file);
+
+
+  preview.classList.remove("hidden");
+
+
+  preview.innerHTML =
+    isVideo
+
+      ? `
+        <video
+          src="${url}"
+          controls
+          class="w-full max-h-72 bg-black">
+        </video>
+      `
+
+      : `
+        <img
+          src="${url}"
+          alt="Preview"
+          class="w-full max-h-72 object-cover">
+      `;
+};
+
+
+/* =========================================================
+   PUBLISH POST
+========================================================= */
+
+window.publishPost = async function() {
+
+  if (!currentUser || !currentProfile) {
+
+    toast(
+      "กรุณา Login ก่อน",
+      "error"
+    );
+
+    return;
+  }
+
+
+  const text =
+    document.getElementById("post-text")
+      .value.trim();
+
+
+  if (!text && !uploadedMediaFile) {
+
+    toast(
+      "กรุณาใส่ข้อความหรือแนบไฟล์",
+      "error"
+    );
+
+    return;
+  }
+
+
+  const button =
+    document.getElementById("publish-btn");
+
+
+  try {
+
+    button.disabled = true;
+
+    button.textContent = "UPLOADING...";
+
+
+    let mediaUrl = "";
+
+
+    if (uploadedMediaFile) {
+
+      const fileRef =
+        ref(
+          storage,
+          `posts/${currentUser.uid}/${Date.now()}_${uploadedMediaFile.name}`
+        );
+
+
+      await uploadBytes(
+        fileRef,
+        uploadedMediaFile
+      );
+
+
+      mediaUrl =
+        await getDownloadURL(fileRef);
+    }
+
+
+    const mentions =
+      [...text.matchAll(/@([a-zA-Z0-9_]+)/g)]
+        .map(match => match[1].toLowerCase());
+
+
+    const tags =
+      [...text.matchAll(/#([a-zA-Z0-9_]+)/g)]
+        .map(match => match[1].toLowerCase());
+
+
+    const postData = {
+
+      uid: currentUser.uid,
+
+      username: currentProfile.username,
+
+      display: currentProfile.display,
+
+      avatar: currentProfile.avatar,
+
+      borderColor: currentProfile.borderColor,
+
+      text,
+
+      mediaUrl,
+
+      mediaType:
+        uploadedMediaFile
+          ? currentMediaType
+          : "",
+
+      postType: currentPostType,
+
+      mentions: [...new Set(mentions)],
+
+      tags: [...new Set(tags)],
+
+      likes: [],
+
+      likesCount: 0,
+
+      commentsCount: 0,
+
+      createdAt: serverTimestamp(),
+
+      expiresAt:
+        currentPostType === "story"
+          ? new Date(Date.now() + 86400000)
+          : null
+    };
+
+
+    const postRef =
+      await addDoc(
+        collection(db, "posts"),
+        postData
+      );
+
+
+    /* Create mention notifications */
+
+    for (const username of [...new Set(mentions)]) {
+
+      const mentioned =
+        allUsers.find(
+          user =>
+            user.username === username
+        );
+
+
+      if (
+        mentioned &&
+        mentioned.uid !== currentUser.uid
+      ) {
+
+        await addDoc(
+          collection(
+            db,
+            "notifications"
+          ),
+          {
+
+            receiverUid:
+              mentioned.uid,
+
+            senderUid:
+              currentUser.uid,
+
+            senderUsername:
+              currentProfile.username,
+
+            senderDisplay:
+              currentProfile.display,
+
+            senderAvatar:
+              currentProfile.avatar,
+
+            type: "mention",
+
+            postId:
+              postRef.id,
+
+            read: false,
+
+            createdAt:
+              serverTimestamp()
+          }
+        );
+      }
+    }
+
+
+    toast(
+      currentPostType === "story"
+        ? "Story published"
+        : "Post published",
+      "success"
+    );
+
+
+    closePostModal();
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    toast(
+      firebaseError(error),
+      "error"
+    );
+
+  } finally {
+
+    button.disabled = false;
+
+    button.textContent = "PUBLISH";
+  }
+};
+
+
+/* =========================================================
+   MENTION SYSTEM
+========================================================= */
+
+window.handleMentionInput = function(textarea) {
+
+  const text =
+    textarea.value;
+
+  document.getElementById(
+    "post-character-count"
+  ).textContent =
+    `${text.length} / 2000`;
+
+
+  const cursor =
+    textarea.selectionStart;
+
+
+  const before =
+    text.substring(0, cursor);
+
+
+  const match =
+    before.match(/@([a-zA-Z0-9_]*)$/);
+
+
+  const dropdown =
+    document.getElementById(
+      "mention-dropdown"
+    );
+
+
+  if (!match) {
+
+    dropdown.classList.add("hidden");
+
+    return;
+  }
+
+
+  const queryText =
+    match[1].toLowerCase();
+
+
+  const users =
+    allUsers
+      .filter(user =>
+        user.username
+          .toLowerCase()
+          .includes(queryText)
+      )
+      .slice(0, 8);
+
+
+  if (!users.length) {
+
+    dropdown.classList.add("hidden");
+
+    return;
+  }
+
+
+  dropdown.innerHTML = "";
+
+
+  users.forEach(user => {
+
+    const item =
+      document.createElement("button");
+
+    item.type = "button";
+
+    item.className =
+      "w-full p-2 hover:bg-rose-950/40 flex items-center gap-2 text-left border-b border-rose-950";
+
+
+    item.innerHTML = `
+
+      <img
+        src="${escapeHtml(user.avatar || getDefaultAvatar())}"
+        alt=""
+        class="w-7 h-7 rounded-full object-cover">
+
+      <div>
+
+        <div class="text-xs text-rose-300 font-bold">
+          ${escapeHtml(user.display)}
+        </div>
+
+        <div class="text-[9px] text-zinc-600">
+          @${escapeHtml(user.username)}
+        </div>
+
+      </div>
+
+    `;
+
+
+    item.addEventListener(
+      "click",
+      () => {
+
+        selectMention(
+          user.username
+        );
+
+      }
+    );
+
+
+    dropdown.appendChild(item);
+
+  });
+
+
+  dropdown.classList.remove("hidden");
+};
+
+
+function selectMention(username) {
+
+  const textarea =
+    document.getElementById(
+      "post-text"
+    );
+
+
+  const value =
+    textarea.value;
+
+  const cursor =
+    textarea.selectionStart;
+
+
+  const before =
+    value.substring(0, cursor);
+
+  const after =
+    value.substring(cursor);
+
+
+  textarea.value =
+    before.replace(
+      /@[a-zA-Z0-9_]*$/,
+      `@${username} `
+    ) + after;
+
+
+  textarea.focus();
+
+
+  document.getElementById(
+    "mention-dropdown"
+  ).classList.add("hidden");
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+window.searchPosts = function(keyword) {
+
+  const kw =
+    keyword.trim().toLowerCase();
+
+
+  if (!kw) {
+
+    renderFeed(allPosts);
+
+    return;
+  }
+
+
+  const filtered =
+    allPosts.filter(post => {
+
+      const text =
+        `${post.text || ""} ${post.username || ""} ${post.display || ""}`
+          .toLowerCase();
+
+
+      const tags =
+        Array.isArray(post.tags)
+          ? post.tags.join(" ")
+          : "";
+
+
+      return (
+        text.includes(kw) ||
+        tags.includes(
+          kw.replace("#", "")
+        )
+      );
+    });
+
+
+  renderFeed(filtered);
+};
+
+
+window.loadFeed = function() {
+
+  renderFeed(allPosts);
+
+};
+
+
+/* =========================================================
+   LIKE
+========================================================= */
+
+window.toggleLike = async function(postId) {
+
+  if (!currentUser) return;
+
+
+  const post =
+    allPosts.find(
+      p => p.id === postId
+    );
+
+
+  if (!post) return;
+
+
+  const postRef =
+    doc(db, "posts", postId);
+
+
+  const likes =
+    Array.isArray(post.likes)
+      ? [...post.likes]
+      : [];
+
+
+  const index =
+    likes.indexOf(currentUser.uid);
+
+
+  try {
+
+    if (index >= 0) {
+
+      likes.splice(index, 1);
+
+    } else {
+
+      likes.push(currentUser.uid);
+
+      if (post.uid !== currentUser.uid) {
+
+        await addDoc(
+          collection(
+            db,
+            "notifications"
+          ),
+          {
+
+            receiverUid:
+              post.uid,
+
+            senderUid:
+              currentUser.uid,
+
+            senderUsername:
+              currentProfile.username,
+
+            senderDisplay:
+              currentProfile.display,
+
+            senderAvatar:
+              currentProfile.avatar,
+
+            type: "like",
+
+            postId,
+
+            read: false,
+
+            createdAt:
+              serverTimestamp()
+          }
+        );
+      }
+    }
+
+
+    await updateDoc(
+      postRef,
+      {
+        likes,
+        likesCount: likes.length
+      }
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    toast(
+      "ไม่สามารถกด Like ได้",
+      "error"
+    );
+  }
+};
+
+
+/* =========================================================
+   DELETE POST
+========================================================= */
+
+window.deletePost = async function(postId) {
+
+  if (!confirm("Delete this post?")) {
+    return;
+  }
+
+
+  const post =
+    allPosts.find(
+      p => p.id === postId
+    );
+
+
+  if (!post) return;
+
+
+  if (post.uid !== currentUser.uid) {
+
+    toast(
+      "คุณไม่มีสิทธิ์ลบโพสต์นี้",
+      "error"
+    );
+
+    return;
+  }
+
+
+  try {
+
+    await deleteDoc(
+      doc(db, "posts", postId)
+    );
+
+
+    toast(
+      "Post deleted",
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error(error);
+
+    toast(
+      "ลบโพสต์ไม่สำเร็จ",
+      "error"
+    );
+  }
+};
+
+
+/* =========================================================
+   COMMENTS
+========================================================= */
+
+window.openComments = async function(postId) {
+
+  const text =
+    prompt("พิมพ์ Comment:");
+
+  if (!text || !text.trim()) {
+    return;
+  }
+
+
+  try {
+
+    await addDoc(
+      collection(
+        db,
+        "posts",
+        postId,
+        "comments"
+      ),
+      {
+
+        uid:
+          currentUser.uid,
+
+        username:
+          currentProfile.username,
+
+        display:
+          currentProfile.display,
+
+        avatar:
+          currentProfile.avatar,
+
+        text:
+          text.trim(),
+
+        createdAt:
+          serverTimestamp()
+      }
+    );
+
+
+    await updateDoc(
+      doc(db, "posts", postId),
+      {
+        commentsCount:
+          increment(1)
+      }
+    );
+
+
+    const post =
+      allPosts.find(
+        p => p.id === postId
+      );
+
+
+    if (
+      post &&
+      post.uid !== currentUser.uid
+    ) {
+
+      await addDoc(
+        collection(
+          db,
+          "notifications"
+        ),
+        {
+
+          receiverUid:
+            post.uid,
+
+          senderUid:
+            currentUser.uid,
+
+          senderUsername:
+            currentProfile.username,
+
+          senderDisplay:
+            currentProfile.display,
+
+          senderAvatar:
+            currentProfile.avatar,
+
+          type: "comment",
+
+          postId,
+
+          read: false,
+
+          createdAt:
+            serverTimestamp()
+        }
+      );
+    }
+
+
+    toast(
+      "Comment added",
+      "success"
+    );
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    toast(
+      "Comment failed",
+      "error"
+    );
+  }
+};
+
+
+/* =========================================================
+   SHARE
+========================================================= */
+
+window.sharePost = async function(postId) {
+
+  const url =
+    `${location.origin}${location.pathname}#post-${postId}`;
+
+
+  try {
+
+    if (navigator.share) {
+
+      await navigator.share({
+        title: "EXE Social",
+        text: "Check this post on EXE Social",
+        url
+      });
+
+    } else {
+
+      await navigator.clipboard.writeText(url);
+
+      toast(
+        "ลิงก์ถูกคัดลอกแล้ว",
+        "success"
+      );
+    }
+
+  } catch {
+
+    /* User cancelled share */
+  }
+};
+
+
+/* =========================================================
+   NOTIFICATIONS
+========================================================= */
+
+function startNotificationListener() {
+
+  if (unsubscribeNotifications) {
+    unsubscribeNotifications();
+  }
+
+
+  if (!currentUser) return;
+
+
+  const q =
+    query(
+      collection(db, "notifications"),
+      where(
+        "receiverUid",
+        "==",
+        currentUser.uid
+      ),
+      orderBy(
+        "createdAt",
+        "desc"
+      ),
+      limit(50)
+    );
+
+
+  unsubscribeNotifications =
+    onSnapshot(
+      q,
+      snapshot => {
+
+        allNotifications = [];
+
+        snapshot.forEach(docSnap => {
+
+          const data =
+            docSnap.data();
+
+          data.id =
+            docSnap.id;
+
+          allNotifications.push(data);
+        });
+
+
+        updateNotificationBadge();
+
+        renderNotifications();
+      },
+
+      error => {
+
+        console.error(error);
+
+        /*
+          Firestore may require a composite index
+          for this query.
+        */
+      }
+    );
+}
+
+
+function updateNotificationBadge() {
+
+  const unread =
+    allNotifications.filter(
+      n => !n.read
+    ).length;
+
+
+  const badge =
+    document.getElementById(
+      "notification-badge"
+    );
+
+
+  if (unread > 0) {
+
+    badge.textContent =
+      unread > 99
+        ? "99+"
+        : unread;
+
+    badge.classList.remove("hidden");
+
+    badge.classList.add("flex");
+
+  } else {
+
+    badge.classList.add("hidden");
+
+    badge.classList.remove("flex");
+  }
+}
+
+
+function renderNotifications() {
+
+  const container =
+    document.getElementById(
+      "notification-list"
+    );
+
+
+  if (!container) return;
+
+
+  if (!allNotifications.length) {
+
+    container.innerHTML = `
+      <div class="system-card rounded-xl p-10 text-center text-xs text-zinc-600">
+        No notifications.
+      </div>
+    `;
+
+    return;
+  }
+
+
+  container.innerHTML = "";
+
+
+  allNotifications.forEach(n => {
+
+    const div =
+      document.createElement("div");
+
+    div.className =
+      "system-card rounded-lg p-3";
+
+
+    let action = "interacted with your post";
+
+
+    if (n.type === "like") {
+      action = "liked your post ❤️";
+    }
+
+    if (n.type === "comment") {
+      action = "commented on your post 💬";
+    }
+
+    if (n.type === "mention") {
+      action = "mentioned you 📢";
+    }
+
+
+    div.innerHTML = `
+
+      <div class="flex items-center gap-3">
+
+        <img
+          src="${escapeHtml(n.senderAvatar || getDefaultAvatar())}"
+          alt=""
+          class="w-8 h-8 rounded-full object-cover border border-rose-900">
+
+        <div class="text-xs">
+
+          <span class="font-bold text-rose-400">
+            @${escapeHtml(n.senderUsername || "user")}
+          </span>
+
+          <span class="text-zinc-500">
+            ${action}
+          </span>
+
+          <div class="text-[9px] text-zinc-700 mt-1">
+            ${formatDate(n.createdAt)}
+          </div>
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    if (!n.read) {
+
+      div.style.borderColor =
+        "#881337";
+    }
+
+
+    container.appendChild(div);
+
+  });
+}
+
+
+window.markNotificationsRead =
+  async function() {
+
+    try {
+
+      const unread =
+        allNotifications.filter(
+          n => !n.read
+        );
+
+
+      await Promise.all(
+        unread.map(n =>
+          updateDoc(
+            doc(
+              db,
+              "notifications",
+              n.id
+            ),
+            {
+              read: true
+            }
+          )
+        )
+      );
+
+
+      toast(
+        "Notifications marked as read",
+        "success"
+      );
+
+    } catch (error) {
+
+      console.error(error);
+    }
+  };
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+function renderProfile() {
+
+  if (!currentProfile) return;
+
+
+  const myPosts =
+    allPosts.filter(
+      post =>
+        post.uid === currentUser.uid
+    );
+
+
+  document.getElementById(
+    "profile-avatar"
+  ).src =
+    currentProfile.avatar ||
+    getDefaultAvatar();
+
+
+  document.getElementById(
+    "profile-avatar"
+  ).style.borderColor =
+    currentProfile.borderColor ||
+    "#e11d48";
+
+
+  document.getElementById(
+    "profile-display"
+  ).textContent =
+    currentProfile.display;
+
+
+  document.getElementById(
+    "profile-username"
+  ).textContent =
+    `@${currentProfile.username}`;
+
+
+  document.getElementById(
+    "profile-post-count"
+  ).textContent =
+    myPosts.length;
+
+
+  document.getElementById(
+    "profile-followers"
+  ).textContent =
+    currentProfile.followersCount || 0;
+
+
+  document.getElementById(
+    "profile-following"
+  ).textContent =
+    currentProfile.followingCount || 0;
+
+
+  document.getElementById(
+    "private-toggle"
+  ).checked =
+    !!currentProfile.isPrivate;
+
+
+  let note =
+    currentProfile.note || "";
+
+
+  if (
+    currentProfile.noteExpiresAt
+  ) {
+
+    const expires =
+      currentProfile.noteExpiresAt.toDate
+        ? currentProfile.noteExpiresAt.toDate().getTime()
+        : new Date(
+            currentProfile.noteExpiresAt
+          ).getTime();
+
+
+    if (Date.now() >= expires) {
+
+      note = "";
+
+    }
+  }
+
+
+  document.getElementById(
+    "profile-note"
+  ).textContent =
+    note || "No note";
+
+
+  const postsContainer =
+    document.getElementById(
+      "profile-posts"
+    );
+
+
+  postsContainer.innerHTML = "";
+
+
+  if (!myPosts.length) {
+
+    postsContainer.innerHTML = `
+      <div class="text-center text-xs text-zinc-700 py-10">
+        NO POSTS CREATED
+      </div>
+    `;
+
+    return;
+  }
+
+
+  myPosts.forEach(post => {
+
+    postsContainer.appendChild(
+      createPostCard(post)
+    );
+
+  });
+
+
+  lucide.createIcons();
+}
+
+
+/* =========================================================
+   PROFILE NOTE
+========================================================= */
+
+window.editNote = async function() {
+
+  if (!currentProfile) return;
+
+
+  const note =
+    prompt(
+      "ใส่ข้อความ Note (อยู่ 24 ชั่วโมง):",
+      currentProfile.note || ""
+    );
+
+
+  if (note === null) {
+    return;
+  }
+
+
+  try {
+
+    await updateDoc(
+      doc(
+        db,
+        "users",
+        currentProfile.username
+      ),
+      {
+
+        note:
+          note.trim(),
+
+        noteExpiresAt:
+          note.trim()
+            ? new Date(
+                Date.now() + 86400000
+              )
+            : null
+      }
+    );
+
+
+    currentProfile.note =
+      note.trim();
+
+
+    toast(
+      "Note updated",
+      "success"
+    );
+
+
+    renderProfile();
+
+  } catch (error) {
+
+    console.error(error);
+
+    toast(
+      "อัปเดต Note ไม่สำเร็จ",
+      "error"
+    );
+  }
+};
+
+
+/* =========================================================
+   PRIVATE PROFILE
+========================================================= */
+
+window.setPrivateProfile =
+  async function(value) {
+
+    if (!currentProfile) return;
+
+
+    try {
+
+      await updateDoc(
+        doc(
+          db,
+          "users",
+          currentProfile.username
+        ),
+        {
+          isPrivate: value
+        }
+      );
+
+
+      currentProfile.isPrivate =
+        value;
+
+
+      toast(
+        value
+          ? "Private profile enabled"
+          : "Private profile disabled",
+        "success"
+      );
+
+    } catch (error) {
+
+      console.error(error);
+
+      toast(
+        "เปลี่ยน Privacy ไม่สำเร็จ",
+        "error"
+      );
+    }
+  };
+
+
+/* =========================================================
+   STORIES
+========================================================= */
+
+function renderStories() {
+
+  const container =
+    document.getElementById(
+      "stories-list"
+    );
+
+
+  if (!container) return;
+
+
+  const stories =
+    allPosts.filter(post => {
+
+      if (post.postType !== "story") {
+        return false;
+      }
+
+
+      if (!post.expiresAt) {
+        return true;
+      }
+
+
+      const expires =
+        post.expiresAt.toDate
+          ? post.expiresAt.toDate().getTime()
+          : new Date(post.expiresAt).getTime();
+
+
+      return Date.now() < expires;
+
+    });
+
+
+  container.innerHTML = "";
+
+
+  if (!stories.length) {
+
+    container.innerHTML = `
+      <div class="text-[10px] text-zinc-700 py-3">
+        NO ACTIVE STORIES
+      </div>
+    `;
+
+    return;
+  }
+
+
+  stories.forEach(story => {
+
+    const button =
+      document.createElement("button");
+
+    button.className =
+      "flex flex-col items-center gap-1";
+
+
+    button.innerHTML = `
+
+      <div class="story-ring">
+
+        <img
+          src="${escapeHtml(story.avatar || getDefaultAvatar())}"
+          alt=""
+          class="w-14 h-14 rounded-full object-cover">
+
+      </div>
+
+      <span class="text-[9px] text-rose-400 max-w-16 truncate">
+        @${escapeHtml(story.username)}
+      </span>
+    `;
+
+
+    button.onclick =
+      () => openStory(story);
+
+
+    container.appendChild(button);
+
+  });
+}
+
+
+function openStory(story) {
+
+  const viewer =
+    document.getElementById(
+      "story-viewer"
+    );
+
+
+  const content =
+    document.getElementById(
+      "story-content"
+    );
+
+
+  let media = "";
+
+
+  if (story.mediaUrl) {
+
+    if (story.mediaType === "video") {
+
+      media = `
+        <video
+          src="${escapeHtml(story.mediaUrl)}"
+          controls
+          autoplay
+          class="w-full max-h-[80vh] rounded-xl bg-black">
+        </video>
+      `;
+
+    } else {
+
+      media = `
+        <img
+          src="${escapeHtml(story.mediaUrl)}"
+          alt="Story"
+          class="w-full max-h-[80vh] object-contain rounded-xl">
+      `;
+    }
+
+  } else {
+
+    media = `
+      <div class="bg-zinc-950 rounded-xl p-10 text-center text-rose-200 text-lg">
+        ${escapeHtml(story.text || "")}
+      </div>
+    `;
+  }
+
+
+  content.innerHTML = `
+
+    <div class="mb-3 flex items-center gap-3">
+
+      <img
+        src="${escapeHtml(story.avatar || getDefaultAvatar())}"
+        class="w-9 h-9 rounded-full object-cover border border-rose-700">
+
+      <div>
+
+        <div class="text-sm font-bold text-rose-400">
+          ${escapeHtml(story.display)}
+        </div>
+
+        <div class="text-[9px] text-zinc-600">
+          @${escapeHtml(story.username)}
+        </div>
+
+      </div>
+
+    </div>
+
+    ${media}
+
+    ${
+      story.text && story.mediaUrl
+        ? `
+          <p class="text-sm text-rose-100 mt-3 whitespace-pre-wrap">
+            ${escapeHtml(story.text)}
+          </p>
+        `
+        : ""
+    }
+  `;
+
+
+  viewer.classList.remove("hidden");
+
+  viewer.classList.add("flex");
+}
+
+
+window.closeStoryViewer =
+  function() {
+
+    const viewer =
+      document.getElementById(
+        "story-viewer"
+      );
+
+
+    viewer.classList.add("hidden");
+
+    viewer.classList.remove("flex");
+  };
+
+
+/* =========================================================
+   EXPIRED STORIES
+========================================================= */
+
+async function cleanupExpiredStories() {
+
+  const expired =
+    allPosts.filter(post => {
+
+      if (
+        post.postType !== "story" ||
+        !post.expiresAt
+      ) {
+        return false;
+      }
+
+
+      const expires =
+        post.expiresAt.toDate
+          ? post.expiresAt.toDate().getTime()
+          : new Date(post.expiresAt).getTime();
+
+
+      return Date.now() >= expires;
+
+    });
+
+
+  /*
+    Don't automatically delete here in a production app
+    unless Storage cleanup is handled as well.
+    UI simply hides expired stories.
+  */
+}
+
+
+/* =========================================================
+   FIREBASE ERROR TRANSLATOR
+========================================================= */
+
+function firebaseError(error) {
+
+  const code =
+    error?.code || "";
+
+
+  const map = {
+
+    "auth/email-already-in-use":
+      "Email นี้ถูกใช้แล้ว",
+
+    "auth/invalid-email":
+      "Email ไม่ถูกต้อง",
+
+    "auth/weak-password":
+      "Password อ่อนเกินไป",
+
+    "auth/user-not-found":
+      "ไม่พบบัญชีนี้",
+
+    "auth/wrong-password":
+      "Password ไม่ถูกต้อง",
+
+    "auth/invalid-credential":
+      "Email หรือ Password ไม่ถูกต้อง",
+
+    "auth/too-many-requests":
+      "ลองมากเกินไป กรุณารอสักครู่",
+
+    "auth/network-request-failed":
+      "Network มีปัญหา",
+
+    "permission-denied":
+      "ไม่มีสิทธิ์เข้าถึงข้อมูล"
+  };
+
+
+  return map[code]
+    || error?.message
+    || "เกิดข้อผิดพลาด";
+}
+
+
+/* =========================================================
+   MATRIX BACKGROUND
+========================================================= */
+
+const canvas =
+  document.getElementById(
+    "bg-canvas"
+  );
+
+const ctx =
+  canvas.getContext("2d");
+
+
+let drops = [];
+
+
+function resizeCanvas() {
+
+  canvas.width =
+    window.innerWidth;
+
+  canvas.height =
+    window.innerHeight;
+
+
+  drops =
+    Array(
+      Math.floor(
+        canvas.width / 20
+      )
+    ).fill(1);
+}
+
+
+resizeCanvas();
+
+
+window.addEventListener(
+  "resize",
+  resizeCanvas
+);
+
+
+const chars =
+  "1010101EXE_HACK_01";
+
+
+function drawMatrix() {
+
+  ctx.fillStyle =
+    "rgba(5,5,5,.06)";
+
+  ctx.fillRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+
+  ctx.fillStyle =
+    "#e11d48";
+
+  ctx.font =
+    "12px monospace";
+
+
+  drops.forEach(
+    (y, i) => {
+
+      const char =
+        chars[
+          Math.floor(
+            Math.random() *
+            chars.length
+          )
+        ];
+
+
+      ctx.fillText(
+        char,
+        i * 20,
+        y * 20
+      );
+
+
+      if (
+        y * 20 >
+        canvas.height &&
+        Math.random() > .975
+      ) {
+
+        drops[i] = 0;
+      }
+
+
+      drops[i]++;
+    }
+  );
+}
+
+
+setInterval(
+  drawMatrix,
+  50
+);
+
+
+/* =========================================================
+   INIT ICONS
+========================================================= */
+
+lucide.createIcons();
+
+</script>
+
 </body>
 </html>
